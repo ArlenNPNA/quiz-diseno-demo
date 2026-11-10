@@ -8,3 +8,7 @@ Claude outputs/
 .agents/
 .claude/
 Claude outputs/
+.agents/
+.claude/
+Claude outputs/
+__pycache__/
