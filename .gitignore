@@ -2,3 +2,6 @@ __pycache__/
 .venv/
 .DS_Store
 .streamlit/secrets.toml
+.agents/
+.claude/
+Claude outputs/
