@@ -5,6 +5,7 @@ Cuestionario interactivo · Design Onboarding (demo)
 - Los resultados se guardan en Google Sheets y se pueden enviar por correo.
   Las claves van en Streamlit Cloud → Settings → Secrets (ver secrets_ejemplo.toml).
   Si no hay claves configuradas, la app funciona igual y solo avisa que no guardó.
+- Con la sección [auth] en Secrets, se entra con Google y solo con cuentas de dominio_permitido.
 """
 import io
 import json
@@ -196,6 +197,43 @@ def enviar_correo(destino: str, res: dict, df: pd.DataFrame) -> str:
 
 
 # ---------------------------------------------------------------------------
+# 0. Inicio de sesión con Google
+#    Se activa solo si en Secrets existe la sección [auth] (ver secrets_ejemplo.toml).
+#    Sin [auth], la app pide nombre y correo a mano, como antes.
+# ---------------------------------------------------------------------------
+LOGIN_ACTIVO = bool(secreto("auth"))
+PROVEEDOR = "google"  # corresponde a [auth.google] en Secrets
+
+
+def pantalla_bloqueo(mensaje: str, etiqueta: str, boton: str, accion, args=()) -> None:
+    """Portada + aviso + un botón, y detiene la app ahí."""
+    npna.portada(DATOS["titulo"], DATOS["subtitulo"])
+    npna.caja("importante", mensaje, etiqueta=etiqueta)
+    st.button(boton, on_click=accion, args=args, type="primary")
+    npna.pie_pagina()
+    st.stop()
+
+
+if LOGIN_ACTIVO:
+    if not st.user.is_logged_in:
+        pantalla_bloqueo(
+            f"Para contestar el cuestionario inicia sesión con tu cuenta de Google de <b>@{DOMINIO}</b>."
+            if DOMINIO else "Para contestar el cuestionario inicia sesión con tu cuenta de Google.",
+            "Inicia sesión", "Iniciar sesión con Google", st.login, (PROVEEDOR,),
+        )
+    correo_google = (st.user.get("email") or "").strip()
+    verificado = st.user.get("email_verified", True)
+    if not (verificado and correo_valido(correo_google)):
+        pantalla_bloqueo(
+            f"La cuenta <b>{correo_google or 'sin correo'}</b> no tiene acceso. "
+            f"Entra con tu cuenta de <b>@{DOMINIO}</b>.",
+            "Cuenta no permitida", "Usar otra cuenta", st.logout,
+        )
+    ss.correo = correo_google
+    ss.nombre = (st.user.get("name") or correo_google.split("@")[0]).strip()
+
+
+# ---------------------------------------------------------------------------
 # 1. Inicio
 # ---------------------------------------------------------------------------
 if ss.etapa == "inicio":
@@ -207,7 +245,18 @@ if ss.etapa == "inicio":
         f"Para aprobar necesitas {MINIMA}% o más.",
         etiqueta="Cómo funciona",
     )
-    # Los campos usan su propia clave; al comenzar se copian a ss.nombre y ss.correo
+    if LOGIN_ACTIVO:
+        # Ya inició sesión con Google: nombre y correo vienen de su cuenta
+        npna.tarjeta(f"Sesión iniciada como <b>{ss.nombre}</b> · {ss.correo}", variante="gris")
+        c1, c2 = st.columns([1, 3])
+        if c1.button("Comenzar", type="primary"):
+            ss.etapa = "quiz"
+            st.rerun()
+        c2.button("Cerrar sesión", type="secondary", on_click=st.logout)
+        npna.pie_pagina()
+        st.stop()
+
+    # Sin inicio de sesión: los campos usan su propia clave y al comenzar se copian a ss.nombre y ss.correo
     if "in_nombre" not in ss:
         ss.in_nombre = ss.nombre
     if "in_correo" not in ss:

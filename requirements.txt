@@ -1,4 +1,4 @@
-streamlit>=1.46
+streamlit[auth]>=1.48
 pandas
 gspread>=6.0
 google-auth
