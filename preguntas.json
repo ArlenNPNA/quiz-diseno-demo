@@ -1,0 +1,79 @@
+{
+  "titulo": "Design Onboarding",
+  "subtitulo": "Cuestionario de la capacitación · Demo",
+  "aviso": "Todo el contenido de este cuestionario es ficticio. Las reglas de marca son de una empresa inventada, <b>Faro Consultores</b>, y solo sirven para mostrar cómo funciona la app.",
+  "calificacion_minima": 80,
+  "bloques": ["Principios", "Identidad", "Método", "Formato", "Visualización"],
+  "preguntas": [
+    {
+      "bloque": 1,
+      "pregunta": "Pones un número grande y oscuro junto a texto pequeño y claro para que resalte. ¿Qué principio aplicas?",
+      "opciones": ["Contraste", "Ritmo", "Balance", "Patrón"],
+      "correcta": 0,
+      "explicacion": "El contraste junta opuestos (claro y oscuro, grande y chico) para que algo resalte."
+    },
+    {
+      "bloque": 1,
+      "pregunta": "Una flecha curva guía la mirada del título a la gráfica. ¿Qué ley de Gestalt aprovechas?",
+      "opciones": ["Cierre", "Similitud", "Continuidad", "Proximidad"],
+      "correcta": 2,
+      "explicacion": "La continuidad hace que el ojo siga líneas y curvas en su dirección."
+    },
+    {
+      "bloque": 2,
+      "pregunta": "¿Cuál es la tipografía oficial de Faro Consultores?",
+      "opciones": ["Roboto", "Nunito", "Georgia", "Calibri"],
+      "correcta": 1,
+      "explicacion": "La tipografía de Faro Consultores es Nunito."
+    },
+    {
+      "bloque": 2,
+      "pregunta": "¿Qué color se usa para el texto?",
+      "opciones": ["#F2994A", "#000000", "#FFFFFF", "#2E3A59"],
+      "correcta": 3,
+      "explicacion": "El texto va en #2E3A59; #F2994A es solo para acentos."
+    },
+    {
+      "bloque": 2,
+      "pregunta": "¿De qué tamaño van los títulos?",
+      "opciones": ["24 pts", "18 pts", "36 pts", "12 pts"],
+      "correcta": 0,
+      "explicacion": "Los títulos van en 24 pts."
+    },
+    {
+      "bloque": 3,
+      "pregunta": "¿Cuál es el orden de los tres pasos del Método Faro?",
+      "opciones": ["Mostrar, Pensar, Ordenar", "Ordenar, Mostrar, Pensar", "Pensar, Ordenar, Mostrar", "Pensar, Mostrar, Ordenar"],
+      "correcta": 2,
+      "explicacion": "Primero se piensa el mensaje, luego se ordena y al final se muestra."
+    },
+    {
+      "bloque": 4,
+      "pregunta": "¿De qué tamaño van los bullet points?",
+      "opciones": ["Igual al texto principal", "80% del texto principal", "El doble del texto principal", "Siempre 6 pts"],
+      "correcta": 1,
+      "explicacion": "Los bullet points miden el 80% del texto principal."
+    },
+    {
+      "bloque": 4,
+      "pregunta": "¿Qué uso de íconos es correcto?",
+      "opciones": ["Íconos sólidos de cualquier color", "Íconos de hasta 2 pulgadas", "Mezclar íconos de línea y sólidos en la misma diapositiva", "Íconos de línea en color de acento, de hasta 0.75 pulgadas"],
+      "correcta": 3,
+      "explicacion": "Íconos de línea en color de acento, máx. 0.75 in y sin mezclar estilos."
+    },
+    {
+      "bloque": 5,
+      "pregunta": "Quieres mostrar cómo crecieron las ventas de 2020 a 2025. ¿Qué visual eliges?",
+      "opciones": ["Gráfica de líneas", "Diagrama de flujo", "Mapa", "Tabla de texto"],
+      "correcta": 0,
+      "explicacion": "Una tendencia en el tiempo se muestra con líneas."
+    },
+    {
+      "bloque": 5,
+      "pregunta": "¿Qué debe incluir siempre una gráfica antes de enviarse?",
+      "opciones": ["Una animación de entrada", "Al menos cinco colores distintos", "Fuente y fecha de los datos", "El logo del cliente"],
+      "correcta": 2,
+      "explicacion": "Una gráfica sin fuente ni fecha pierde credibilidad."
+    }
+  ]
+}
