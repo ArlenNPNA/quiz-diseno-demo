@@ -123,17 +123,17 @@ def resumen() -> dict:
 
 
 def fila_para_sheet(res: dict) -> tuple[list[str], list]:
-    """Encabezados y valores de una fila del Google Sheet."""
-    encabezados = ["Fecha", "Nombre", "Correo", "Calificación (%)", "Aciertos", "Resultado"]
-    valores = [ss.fecha, ss.nombre.strip(), ss.correo.strip(), res["pct"],
-               f"{res['aciertos']}/{N}", "Aprobado" if res["aprobo"] else "Por reforzar"]
-    for nombre, (ok, total) in res["por_bloque"].items():
-        encabezados.append(f"Bloque {nombre}")
-        valores.append(f"{ok}/{total}")
+    """Una fila por persona, con el formato de la plantilla:
+    Usuario | Correo | Calificación | Pregunta 1 … Pregunta N | Resultado | Fecha
+    Cada pregunta muestra la respuesta elegida con ✓ (correcta) o ✗ (incorrecta)."""
+    encabezados = ["Usuario", "Correo", "Calificación"]
+    valores = [ss.nombre.strip(), ss.correo.strip(), f"{res['pct']}%"]
     for k, p in enumerate(PREGUNTAS):
         r = ss.respuestas[k]
-        encabezados.append(f"P{k + 1}")
+        encabezados.append(f"Pregunta {k + 1}")
         valores.append(("✓ " if r == p["correcta"] else "✗ ") + p["opciones"][r])
+    encabezados += ["Resultado", "Fecha"]
+    valores += ["Aprobado" if res["aprobo"] else "Por reforzar", ss.fecha]
     return encabezados, valores
 
 
@@ -146,7 +146,11 @@ def guardar_en_sheet(res: dict) -> str:
     try:
         import gspread
         cliente = gspread.service_account_from_dict(dict(cuenta))
-        hoja = cliente.open_by_url(cfg["url"]).worksheet(cfg.get("pestana", "Resultados"))
+        libro = cliente.open_by_url(cfg["url"])
+        try:
+            hoja = libro.worksheet(cfg.get("pestana", "Resultados"))
+        except gspread.WorksheetNotFound:
+            hoja = libro.sheet1  # si la pestaña no existe, usa la primera
         encabezados, valores = fila_para_sheet(res)
         if not hoja.row_values(1):
             hoja.append_row(encabezados, value_input_option="USER_ENTERED")

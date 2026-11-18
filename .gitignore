@@ -6,3 +6,4 @@ __pycache__/
 .claude/
 Claude outputs/
 preguntas_demo.json
+secrets_listos.toml
