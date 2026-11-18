@@ -5,10 +5,4 @@ __pycache__/
 .agents/
 .claude/
 Claude outputs/
-.agents/
-.claude/
-Claude outputs/
-.agents/
-.claude/
-Claude outputs/
-__pycache__/
+preguntas_demo.json

@@ -1,136 +1,80 @@
 {
   "titulo": "Design Onboarding",
-  "subtitulo": "Cuestionario de la capacitación · Demo",
-  "aviso": "Todo el contenido de este cuestionario es ficticio. Las reglas de marca son de una empresa inventada, <b>Faro Consultores</b>, y solo sirven para mostrar cómo funciona la app.",
+  "subtitulo": "Design Knowledge Check · Cuestionario final",
+  "aviso": "Contesta con lo que aprendiste en el Design Onboarding. Puedes repetir el cuestionario las veces que necesites y revisar la explicación de cada respuesta.",
   "calificacion_minima": 80,
   "dominio_permitido": "npna.com",
-  "bloques": [
-    "Principios",
-    "Identidad",
-    "Método",
-    "Formato",
-    "Visualización"
-  ],
+  "bloques": ["Principios", "Estándares NPNA", "Slideology", "Google Slides", "Marcos visuales", "Calidad"],
   "preguntas": [
     {
       "bloque": 1,
-      "pregunta": "Pones un número grande y oscuro junto a texto pequeño y claro para que resalte. ¿Qué principio aplicas?",
-      "opciones": [
-        "Contraste",
-        "Ritmo",
-        "Balance",
-        "Patrón"
-      ],
+      "pregunta": "¿Qué principio de diseño consiste en hacer que un elemento destaque para que el ojo sepa exactamente dónde mirar primero?",
+      "opciones": ["Énfasis (Emphasis)", "Balance", "Ritmo (Rhythm)", "Unidad (Unity)"],
       "correcta": 0,
-      "explicacion": "El contraste junta opuestos (claro y oscuro, grande y chico) para que algo resalte."
+      "explicacion": "Emphasis hace que un elemento destaque para guiar la mirada. Diapositiva: Principles of Design."
     },
     {
       "bloque": 1,
-      "pregunta": "Una flecha curva guía la mirada del título a la gráfica. ¿Qué ley de Gestalt aprovechas?",
-      "opciones": [
-        "Cierre",
-        "Similitud",
-        "Continuidad",
-        "Proximidad"
-      ],
+      "pregunta": "En cada tarjeta pones el título y su dato muy cerca, y dejas espacio entre una tarjeta y otra. ¿Qué ley de Gestalt estás aplicando?",
+      "opciones": ["Cierre (Closure)", "Continuidad (Continuity)", "Proximidad (Proximity)", "Pregnancia (Pregnanz)"],
       "correcta": 2,
-      "explicacion": "La continuidad hace que el ojo siga líneas y curvas en su dirección."
+      "explicacion": "Proximity: los elementos que están cerca se leen como un solo grupo. Diapositiva: Gestalt Laws."
     },
     {
       "bloque": 2,
-      "pregunta": "¿Cuál es la tipografía oficial de Faro Consultores?",
-      "opciones": [
-        "Roboto",
-        "Nunito",
-        "Georgia",
-        "Calibri"
-      ],
+      "pregunta": "¿Cuál es la tipografía oficial de NPNA y el tamaño estándar de los títulos?",
+      "opciones": ["Montserrat, 24 pts", "Questrial, 20 pts", "Arial, 20 pts", "Questrial, 32 pts"],
       "correcta": 1,
-      "explicacion": "La tipografía de Faro Consultores es Nunito."
+      "explicacion": "La tipografía de NPNA es Questrial y los títulos van en 20 pts. Diapositiva: NPNA Basics."
     },
     {
       "bloque": 2,
-      "pregunta": "¿Qué color se usa para el texto?",
-      "opciones": [
-        "#F2994A",
-        "#000000",
-        "#FFFFFF",
-        "#2E3A59"
-      ],
-      "correcta": 3,
-      "explicacion": "El texto va en #2E3A59; #F2994A es solo para acentos."
-    },
-    {
-      "bloque": 2,
-      "pregunta": "¿De qué tamaño van los títulos?",
-      "opciones": [
-        "24 pts",
-        "18 pts",
-        "36 pts",
-        "12 pts"
-      ],
-      "correcta": 0,
-      "explicacion": "Los títulos van en 24 pts."
+      "pregunta": "Vas a usar el Transformation Lifecycle de NPNA en una presentación. ¿Cuándo puedes cambiar los colores de sus etapas?",
+      "opciones": ["Siempre que combinen con la marca del cliente", "Cuando quieras resaltar una etapa", "Solo si el Project Leader lo solicita", "Nunca: siempre debe ir en blanco y negro"],
+      "correcta": 2,
+      "explicacion": "Cada etapa tiene un color definido para mantener la consistencia entre proyectos; solo se modifica si el Project Leader lo pide. Diapositiva: Transformation Lifecycle."
     },
     {
       "bloque": 3,
-      "pregunta": "¿Cuál es el orden de los tres pasos del Método Faro?",
-      "opciones": [
-        "Mostrar, Pensar, Ordenar",
-        "Ordenar, Mostrar, Pensar",
-        "Pensar, Ordenar, Mostrar",
-        "Pensar, Mostrar, Ordenar"
-      ],
-      "correcta": 2,
-      "explicacion": "Primero se piensa el mensaje, luego se ordena y al final se muestra."
-    },
-    {
-      "bloque": 4,
-      "pregunta": "¿De qué tamaño van los bullet points?",
-      "opciones": [
-        "Igual al texto principal",
-        "80% del texto principal",
-        "El doble del texto principal",
-        "Siempre 6 pts"
-      ],
-      "correcta": 1,
-      "explicacion": "Los bullet points miden el 80% del texto principal."
-    },
-    {
-      "bloque": 4,
-      "pregunta": "¿Qué uso de íconos es correcto?",
-      "opciones": [
-        "Íconos sólidos de cualquier color",
-        "Íconos de hasta 2 pulgadas",
-        "Mezclar íconos de línea y sólidos en la misma diapositiva",
-        "Íconos de línea en color de acento, de hasta 0.75 pulgadas"
-      ],
+      "pregunta": "Según el paso Define, ¿qué debe comunicar el título de una diapositiva?",
+      "opciones": ["El tema general de la diapositiva", "El nombre del cliente y la fecha", "La fuente de los datos", "La idea principal: si alguien solo lee el título, entiende el punto"],
       "correcta": 3,
-      "explicacion": "Íconos de línea en color de acento, máx. 0.75 in y sin mezclar estilos."
+      "explicacion": "Tu título es el takeaway: di la idea, no el tema. Diapositiva: 1. Define."
     },
     {
-      "bloque": 5,
-      "pregunta": "Quieres mostrar cómo crecieron las ventas de 2020 a 2025. ¿Qué visual eliges?",
-      "opciones": [
-        "Gráfica de líneas",
-        "Diagrama de flujo",
-        "Mapa",
-        "Tabla de texto"
-      ],
+      "bloque": 3,
+      "pregunta": "Tienes un párrafo largo con cuatro datos importantes. Según el paso Simplify, ¿qué haces?",
+      "opciones": ["Lo conviertes en encabezados cortos, cada uno con su dato clave", "Reduces el tamaño de letra para que quepa todo", "Lo dejas igual y lo lees en voz alta", "Agregas más datos para dar contexto"],
       "correcta": 0,
-      "explicacion": "Una tendencia en el tiempo se muestra con líneas."
+      "explicacion": "Si la audiencia está leyendo, no está escuchando: convierte las oraciones en encabezados. Diapositiva: 2. Simplify."
+    },
+    {
+      "bloque": 4,
+      "pregunta": "Tienes cuatro tarjetas en una fila, pero el espacio entre ellas no es igual. ¿Qué herramienta de Google Slides usas para que queden a la misma distancia?",
+      "opciones": ["Agrupar (Group)", "Distribuir horizontalmente (Distribute horizontally)", "Rotar (Rotate)", "Ordenar → Traer al frente (Order)"],
+      "correcta": 1,
+      "explicacion": "Distribute reparte el espacio de forma pareja entre los objetos seleccionados. Diapositiva: Object Manipulation (Alignment + Distribution + Grouping)."
     },
     {
       "bloque": 5,
-      "pregunta": "¿Qué debe incluir siempre una gráfica antes de enviarse?",
-      "opciones": [
-        "Una animación de entrada",
-        "Al menos cinco colores distintos",
-        "Fuente y fecha de los datos",
-        "El logo del cliente"
-      ],
+      "pregunta": "Necesitas explicar cómo una solicitud de un cliente pasa por tres equipos distintos. ¿Qué marco visual eliges?",
+      "opciones": ["Comparison & Key Metrics", "Process & Workflow", "Grouped Information", "Un mapa geográfico"],
+      "correcta": 1,
+      "explicacion": "Un recorrido entre equipos es una secuencia de pasos, así que va con Process & Workflow. Diapositiva: Choose the Right Visual Framework."
+    },
+    {
+      "bloque": 5,
+      "pregunta": "Quieres mostrar cómo evolucionaron las ventas de 2020 a 2025. Según el paso Visualize, ¿qué visual es el adecuado?",
+      "opciones": ["Un ícono o ilustración", "Un diagrama de flujo", "Una gráfica de barras o líneas", "Un párrafo con los números"],
       "correcta": 2,
-      "explicacion": "Una gráfica sin fuente ni fecha pierde credibilidad."
+      "explicacion": "Los datos de tendencia o comparación necesitan una gráfica; los procesos, un diagrama; los conceptos, un ícono. Diapositiva: 3. Visualize."
+    },
+    {
+      "bloque": 6,
+      "pregunta": "Una diapositiva tiene un mensaje claro, pero su gráfica usa colores inconsistentes y el dato principal no tiene fuente. ¿Qué debes corregir antes de compartirla?",
+      "opciones": ["Solo reescribir el título", "Agregar más datos para reforzar el mensaje", "Aumentar el tamaño de la letra", "Aplicar los colores de NPNA y agregar la fuente y fecha del dato"],
+      "correcta": 3,
+      "explicacion": "Son errores de diseño y de precisión: aplica los estilos de NPNA y confirma la fuente y la fecha de cada dato. Diapositiva: Common Mistakes."
     }
   ]
 }
