@@ -2,17 +2,15 @@
 Cuestionario interactivo · Design Onboarding (demo)
 
 - Para cambiar las preguntas, edita solo preguntas.json.
-- Los resultados se guardan en Google Sheets y se pueden enviar por correo.
+- Los resultados se guardan en Google Sheets (pestaña Resultados) y la calificación
+  del onboarding en la pestaña Feedback.
   Las claves van en Streamlit Cloud → Settings → Secrets (ver secrets_ejemplo.toml).
   Si no hay claves configuradas, la app funciona igual y solo avisa que no guardó.
 """
-import io
 import json
 import random
 import re
-import smtplib
 from datetime import datetime
-from email.message import EmailMessage
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -81,6 +79,7 @@ if "etapa" not in st.session_state:
     reiniciar()
     st.session_state.nombre = ""
     st.session_state.correo = ""
+    st.session_state.feedback = None              # None = pendiente, "ok" o texto de error
 
 ss = st.session_state
 
@@ -92,7 +91,7 @@ def texto_opcion(i_preg: int, i_opcion: int) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Resultados: matriz, Google Sheets y correo
+# Resultados: matriz y Google Sheets
 # ---------------------------------------------------------------------------
 def matriz_resultados() -> pd.DataFrame:
     """Una fila por pregunta con lo que contestó la persona."""
@@ -160,40 +159,25 @@ def guardar_en_sheet(res: dict) -> str:
         return f"{type(e).__name__}: {e}"
 
 
-def enviar_correo(destino: str, res: dict, df: pd.DataFrame) -> str:
-    """Envía los resultados por correo (HTML + CSV adjunto). Devuelve 'ok', 'sin_config' o el error."""
-    cfg = secreto("correo")
-    if not cfg:
+def guardar_feedback(estrellas: int, comentario: str, res: dict) -> str:
+    """Agrega la calificación del onboarding a la pestaña Feedback (la crea si no existe)."""
+    cfg = secreto("google_sheets")
+    cuenta = secreto("gcp_service_account")
+    if not cfg or not cuenta:
         return "sin_config"
     try:
-        msg = EmailMessage()
-        msg["Subject"] = f"Resultados Design Onboarding · {ss.nombre.strip()} · {res['pct']}%"
-        msg["From"] = cfg.get("remitente", cfg["usuario"])
-        msg["To"] = destino.strip()
-        bloques = "".join(f"<li><b>{n}</b>: {ok} de {t}</li>" for n, (ok, t) in res["por_bloque"].items())
-        tabla = df.to_html(index=False, border=0)
-        texto = (f"Resultados de {ss.nombre.strip()} ({ss.correo.strip()}) - {ss.fecha}\n"
-                 f"Calificación: {res['pct']}% ({res['aciertos']}/{N}). "
-                 f"{'Aprobado' if res['aprobo'] else 'Por reforzar'}.")
-        html = f"""
-        <div style="font-family:Arial,sans-serif;color:#14214A">
-          <h2 style="margin:0 0 4px">Design Onboarding · Resultados</h2>
-          <p style="margin:0 0 12px"><b>{ss.nombre.strip()}</b> ({ss.correo.strip()}) · {ss.fecha}</p>
-          <p style="font-size:18px"><b>{res['pct']}%</b> · {res['aciertos']}/{N} aciertos ·
-             {'Aprobado' if res['aprobo'] else 'Por reforzar'} (mínimo {MINIMA}%)</p>
-          <ul>{bloques}</ul>
-          {tabla}
-        </div>"""
-        msg.set_content(texto)
-        msg.add_alternative(html, subtype="html")
-        csv = io.StringIO()
-        df.to_csv(csv, index=False)
-        msg.add_attachment(csv.getvalue().encode("utf-8-sig"), maintype="text", subtype="csv",
-                           filename="resultados_quiz.csv")
-        with smtplib.SMTP(cfg.get("servidor", "smtp.gmail.com"), int(cfg.get("puerto", 587)), timeout=20) as s:
-            s.starttls()
-            s.login(cfg["usuario"], cfg["contrasena"])
-            s.send_message(msg)
+        import gspread
+        libro = gspread.service_account_from_dict(dict(cuenta)).open_by_url(cfg["url"])
+        nombre_pestana = cfg.get("pestana_feedback", "Feedback")
+        try:
+            hoja = libro.worksheet(nombre_pestana)
+        except gspread.WorksheetNotFound:
+            hoja = libro.add_worksheet(title=nombre_pestana, rows=1000, cols=8)
+        if not hoja.row_values(1):
+            hoja.append_row(["Fecha", "Usuario", "Correo", "Calificación del quiz", "Estrellas", "Comentario"],
+                            value_input_option="USER_ENTERED")
+        hoja.append_row([datetime.now(ZONA).strftime("%Y-%m-%d %H:%M"), ss.nombre.strip(), ss.correo.strip(),
+                         f"{res['pct']}%", estrellas, comentario.strip()], value_input_option="USER_ENTERED")
         return "ok"
     except Exception as e:
         return f"{type(e).__name__}: {e}"
@@ -327,25 +311,6 @@ else:
         },
     )
 
-    # Enviar por correo
-    npna.titulo_seccion("Enviar resultados", f"Manda esta tabla a un correo de @{DOMINIO}" if DOMINIO else "Manda esta tabla a cualquier correo")
-    with st.form("enviar"):
-        destino = st.text_input("Enviar a", value=ss.correo,
-                                placeholder=f"nombre@{DOMINIO}" if DOMINIO else "nombre@empresa.com")
-        enviar = st.form_submit_button("Enviar resultados")
-    if enviar:
-        if not correo_valido(destino):
-            npna.caja("importante", aviso_correo(destino), etiqueta="Correo no permitido")
-        else:
-            with st.spinner("Enviando..."):
-                estado = enviar_correo(destino, res, df)
-            if estado == "ok":
-                npna.caja("recomendacion", f"Resultados enviados a <b>{destino.strip()}</b>.", etiqueta="Enviado")
-            elif estado == "sin_config":
-                npna.caja("importante", "El envío de correos aún no está configurado.", etiqueta="Sin enviar")
-            else:
-                npna.caja("importante", f"No se pudo enviar. Detalle: {estado}", etiqueta="Error al enviar")
-
     with st.expander("Revisa la explicación de cada pregunta"):
         for k, p in enumerate(PREGUNTAS):
             npna.revision(
@@ -353,6 +318,25 @@ else:
                 texto_opcion(k, ss.respuestas[k]), texto_opcion(k, p["correcta"]),
                 p["explicacion"], acerto=ss.respuestas[k] == p["correcta"],
             )
+
+    # Califica el onboarding (solo si el Google Sheet está configurado)
+    if secreto("google_sheets") and secreto("gcp_service_account"):
+        npna.titulo_seccion("Califica el onboarding", "¿Qué tan útil te pareció el Design Onboarding?")
+        if ss.feedback == "ok":
+            npna.caja("recomendacion", "¡Gracias por tu opinión! Nos ayuda a mejorar el onboarding.",
+                      etiqueta="Recibido")
+        else:
+            estrellas = st.feedback("stars", key="estrellas")
+            comentario = st.text_area("¿Algo que mejorarías o que te gustó? (opcional)", key="comentario",
+                                      max_chars=500, placeholder="Escribe aquí tu comentario...")
+            if st.button("Enviar calificación", type="primary", disabled=estrellas is None):
+                with st.spinner("Enviando..."):
+                    ss.feedback = guardar_feedback(estrellas + 1, comentario, res)
+                if ss.feedback == "ok":
+                    st.rerun()
+            if ss.feedback not in (None, "ok"):
+                npna.caja("importante", f"No se pudo enviar tu calificación. Detalle: {ss.feedback}",
+                          etiqueta="Error")
 
     if st.button("Intentar de nuevo"):
         nombre, correo = ss.nombre, ss.correo
