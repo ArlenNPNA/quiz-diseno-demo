@@ -5,13 +5,25 @@
   "calificacion_minima": 80,
   "preguntas_por_intento": 10,
   "dominio_permitido": "npna.com",
-  "bloques": ["Principios", "Estándares NPNA", "Slideology", "Google Slides", "Marcos visuales", "Calidad"],
+  "bloques": [
+    "Principios",
+    "Estándares NPNA",
+    "Slideology",
+    "Google Slides",
+    "Marcos visuales",
+    "Calidad"
+  ],
   "preguntas": [
     {
       "id": "P01",
       "bloque": 1,
       "pregunta": "¿Qué principio de diseño consiste en hacer que un elemento destaque para que el ojo sepa exactamente dónde mirar primero?",
-      "opciones": ["Énfasis (Emphasis)", "Balance", "Ritmo (Rhythm)", "Unidad (Unity)"],
+      "opciones": [
+        "Énfasis (Emphasis)",
+        "Balance",
+        "Ritmo (Rhythm)",
+        "Unidad (Unity)"
+      ],
       "correcta": 0,
       "explicacion": "Emphasis hace que un elemento destaque para guiar la mirada. Diapositiva: Principles of Design."
     },
@@ -19,7 +31,12 @@
       "id": "P02",
       "bloque": 1,
       "pregunta": "En cada tarjeta pones el título y su dato muy cerca, y dejas espacio entre una tarjeta y otra. ¿Qué ley de Gestalt estás aplicando?",
-      "opciones": ["Cierre (Closure)", "Continuidad (Continuity)", "Proximidad (Proximity)", "Pregnancia (Pregnanz)"],
+      "opciones": [
+        "Cierre (Closure)",
+        "Continuidad (Continuity)",
+        "Proximidad (Proximity)",
+        "Pregnancia (Pregnanz)"
+      ],
       "correcta": 2,
       "explicacion": "Proximity: los elementos que están cerca se leen como un solo grupo. Diapositiva: Gestalt Laws."
     },
@@ -27,7 +44,12 @@
       "id": "P03",
       "bloque": 1,
       "pregunta": "Tu diapositiva tiene todo el contenido amontonado del lado izquierdo y el derecho se ve vacío. ¿Qué principio de diseño estás descuidando?",
-      "opciones": ["Énfasis (Emphasis)", "Balance", "Pregnancia (Pregnanz)", "Cierre (Closure)"],
+      "opciones": [
+        "Énfasis (Emphasis)",
+        "Balance",
+        "Ritmo (Rhythm)",
+        "Variedad (Variety)"
+      ],
       "correcta": 1,
       "explicacion": "Balance reparte el peso visual en la diapositiva para que no se sienta cargada hacia un lado. Diapositiva: Principles of Design."
     },
@@ -35,7 +57,12 @@
       "id": "P04",
       "bloque": 1,
       "pregunta": "En un diagrama, todos los pasos que están en riesgo tienen el mismo color y la misma forma, y la audiencia los entiende como un solo grupo aunque estén separados. ¿Qué ley de Gestalt explica esto?",
-      "opciones": ["Semejanza (Similarity)", "Proximidad (Proximity)", "Continuidad (Continuity)", "Figura y fondo (Figure-ground)"],
+      "opciones": [
+        "Semejanza (Similarity)",
+        "Proximidad (Proximity)",
+        "Continuidad (Continuity)",
+        "Cierre (Closure)"
+      ],
       "correcta": 0,
       "explicacion": "Similarity: los elementos que se parecen (color, forma, tamaño) se perciben como parte del mismo grupo. Diapositiva: Gestalt Laws."
     },
@@ -43,7 +70,12 @@
       "id": "P05",
       "bloque": 2,
       "pregunta": "¿Cuál es la tipografía oficial de NPNA y el tamaño estándar de los títulos?",
-      "opciones": ["Montserrat, 24 pts", "Questrial, 20 pts", "Arial, 20 pts", "Questrial, 32 pts"],
+      "opciones": [
+        "Montserrat, 24 pts",
+        "Questrial, 20 pts",
+        "Arial, 20 pts",
+        "Questrial, 32 pts"
+      ],
       "correcta": 1,
       "explicacion": "La tipografía de NPNA es Questrial y los títulos van en 20 pts. Diapositiva: NPNA Basics."
     },
@@ -58,54 +90,59 @@
         "Cambias el orden de las etapas para que las del proyecto queden primero"
       ],
       "correcta": 0,
-      "explicacion": "El Transformation Lifecycle se muestra completo y en su orden: las etapas que no se trabajan se apagan y solo se colorean las que sí aplican, así la audiencia ve dónde está el proyecto dentro de todo el ciclo. Diapositiva: Transformation Lifecycle."
+      "explicacion": "Selective Color: el color distingue las etapas sin saturar el diseño. Si solo se trabaja en algunas etapas, el ciclo se muestra completo y en su orden, se apagan las etapas que no se usan y se colorean solo las que sí aplican. Los colores de cada etapa no se cambian salvo que el Project Leader lo pida. Diapositiva: Transformation Lifecycle."
     },
     {
       "id": "P07",
       "bloque": 2,
-      "pregunta": "¿Qué color se usa por defecto para el texto en los materiales de NPNA?",
-      "opciones": ["Negro #000000", "Azul marino #14214A", "Gris claro #BFBFBF", "Naranja #F58120"],
+      "pregunta": "¿Qué colores se usan para el texto en los materiales de NPNA?",
+      "opciones": [
+        "Negro #000000, para tener más contraste",
+        "Azul: #14214A o #1C3B6B",
+        "Naranja #F58120 o amarillo #FFCB05",
+        "Rojo #ED1C24"
+      ],
       "correcta": 1,
-      "explicacion": "El texto va por defecto en azul marino #14214A; los otros colores se usan solo cuando hace falta contraste o un acento. Diapositiva: NPNA Basics."
+      "explicacion": "El azul es el color principal de NPNA: el texto va en #14214A o #1C3B6B. En NPNA no se usa el color negro. Diapositiva: NPNA Basics."
     },
     {
       "id": "P08",
       "bloque": 2,
-      "pregunta": "Según los estándares de NPNA, ¿cómo deben verse los íconos en una presentación?",
+      "pregunta": "Al agregar íconos a tu presentación, ¿qué regla debes seguir?",
       "opciones": [
-        "De contorno (outline), en blanco, gris o azul, y sin mezclar estilos",
-        "Rellenos y de muchos colores para que llamen la atención",
-        "Cualquier estilo, siempre que haya uno junto a cada bullet",
-        "En 3D y lo más grandes posible"
+        "Mantener un mismo estilo visual de íconos de la portada al cierre, sin mezclar estilos en una diapositiva",
+        "Usar un estilo distinto de ícono en cada diapositiva para darle variedad",
+        "Poner un ícono junto a cada bullet",
+        "Usar íconos de muchos colores para que llamen la atención"
       ],
       "correcta": 0,
-      "explicacion": "Se prefieren íconos outline en blanco, gris o azul, de un mismo estilo; los íconos de color se reservan para botones. Diapositiva: NPNA Basics (Iconografía)."
+      "explicacion": "One Story, One Voice: mismos colores, fuentes e íconos de la portada al cierre, y nunca mezclar estilos en una diapositiva. Al insertar íconos, mantén un estilo visual consistente. Diapositivas: 4. Design e Icons for Slides & Docs."
     },
     {
       "id": "P09",
       "bloque": 2,
-      "pregunta": "¿Qué hay que cuidar al usar los ribbons (cintas) y degradados de NPNA?",
+      "pregunta": "Vas a empezar un documento nuevo. Según las Template Rules, ¿qué es lo correcto?",
       "opciones": [
-        "Ponerlos en todas las diapositivas, sin excepción",
-        "Dibujar uno parecido si no encuentras el original",
-        "Usar el ribbon original de la plantilla sin redibujarlo ni cambiarle los colores, y solo donde aporta",
-        "Cambiarles los colores para que combinen con cada tema"
+        "Reutilizar un archivo viejo de otro proyecto y cambiarle el contenido",
+        "Hacer una copia desde la carpeta Design NPNA Way y no editar los logos, colores ni fondos de la plantilla",
+        "Usar una portada de un estilo y separadores de otro estilo",
+        "Cambiar el fondo de la plantilla para que combine con el tema"
       ],
-      "correcta": 2,
-      "explicacion": "Los ribbons son parte de la identidad de NPNA, pero no van en todas las diapositivas; cuando se usan, se toma el original de la plantilla sin recolorearlo ni imitarlo. Diapositiva: NPNA Basics."
+      "correcta": 1,
+      "explicacion": "Start from the folder: siempre haz una copia desde Design NPNA Way, no reutilices archivos viejos. Don't edit the base: deja logos, colores y fondos como están. Pick one style: usa el mismo estilo de portada y separadores en todo el documento. Diapositiva: Template Rules."
     },
     {
       "id": "P10",
       "bloque": 3,
       "pregunta": "Según el paso Define, ¿qué diferencia hay entre el título principal de una diapositiva y su one-liner (el subtítulo)?",
       "opciones": [
-        "El título dice la idea principal y el one-liner la amplía con información nueva: contexto, alcance o el dato que la respalda",
-        "El one-liner solo es una introducción que anuncia de qué trata la diapositiva",
+        "El título hace la afirmación (el takeaway) y el one-liner la respalda con información: explica por qué importa",
+        "El one-liner solo es una introducción que anuncia el tema de la diapositiva",
         "El one-liner repite el título con otras palabras para reforzarlo",
         "El título lleva el tema y el one-liner lleva la fuente de los datos"
       ],
       "correcta": 0,
-      "explicacion": "El título es el takeaway (la idea, no el tema). El one-liner no es solo una introducción: aporta información que el título no dice, como el contexto, el periodo o el dato que sostiene la idea. Diapositiva: 1. Define."
+      "explicacion": "Your Title Is the Takeaway: di la idea, no el tema. The One-Liner Backs It Up: el título hace la afirmación y el one-liner explica por qué importa; es el elevator pitch de la diapositiva. Un one-liner que solo menciona el tema es un error común. Diapositivas: 1. Define y Common Mistakes."
     },
     {
       "id": "P11",
@@ -118,13 +155,18 @@
         "Las ventas crecieron 18% en 2025"
       ],
       "correcta": 2,
-      "explicacion": "Un buen one-liner suma información: explica de dónde viene el crecimiento. «En esta diapositiva veremos…» solo introduce y repetir el título no aporta nada. Diapositiva: 1. Define."
+      "explicacion": "Un buen one-liner respalda el título con información: explica de dónde viene el crecimiento y por qué importa. «En esta diapositiva veremos…» solo anuncia el tema y repetir el título no aporta nada. Diapositiva: 1. Define."
     },
     {
       "id": "P12",
       "bloque": 3,
       "pregunta": "Tienes un párrafo largo con cuatro datos importantes. Según el paso Simplify, ¿qué haces?",
-      "opciones": ["Lo conviertes en encabezados cortos, cada uno con su dato clave", "Reduces el tamaño de letra para que quepa todo", "Lo dejas igual y lo lees en voz alta", "Agregas más datos para dar contexto"],
+      "opciones": [
+        "Lo conviertes en encabezados cortos, cada uno con su dato clave",
+        "Reduces el tamaño de letra para que quepa todo",
+        "Lo dejas igual y lo lees en voz alta",
+        "Agregas más datos para dar contexto"
+      ],
       "correcta": 0,
       "explicacion": "Si la audiencia está leyendo, no está escuchando: convierte las oraciones en encabezados. Diapositiva: 2. Simplify."
     },
@@ -147,18 +189,23 @@
       "pregunta": "Ya definiste tu mensaje, lo simplificaste y elegiste la gráfica. ¿Qué haces en el paso Design?",
       "opciones": [
         "Cambias el mensaje para que se vea más interesante",
-        "Aplicas de forma consistente colores, tipografía, íconos, alineación y jerarquía, y revisas datos y detalles",
+        "Usas los mismos colores, fuentes e íconos en toda la presentación, das a título, subtítulo y cuerpo su propio tamaño y revisas cada detalle",
         "Agregas animaciones a todos los elementos",
         "Llenas los espacios vacíos con imágenes decorativas"
       ],
       "correcta": 1,
-      "explicacion": "Design es aplicar los estándares visuales con consistencia y revisar los detalles; cada elemento debe tener una razón de estar. Diapositiva: 4. Design."
+      "explicacion": "Design: «Consistency is the message too». One Story, One Voice (mismo estilo de inicio a fin), Guide the Eye (jerarquía clara entre título, subtítulo y cuerpo) y Details Are Not Optional (una caja desalineada genera dudas sobre tu análisis). Diapositiva: 4. Design."
     },
     {
       "id": "P15",
       "bloque": 4,
       "pregunta": "Tienes cuatro tarjetas en una fila, pero el espacio entre ellas no es igual. ¿Qué herramienta de Google Slides usas para que queden a la misma distancia?",
-      "opciones": ["Agrupar (Group)", "Distribuir horizontalmente (Distribute horizontally)", "Rotar (Rotate)", "Ordenar → Traer al frente (Order)"],
+      "opciones": [
+        "Agrupar (Group)",
+        "Distribuir horizontalmente (Distribute horizontally)",
+        "Rotar (Rotate)",
+        "Ordenar → Traer al frente (Order)"
+      ],
       "correcta": 1,
       "explicacion": "Distribute reparte el espacio de forma pareja entre los objetos seleccionados. Diapositiva: Object Manipulation (Alignment + Distribution + Grouping)."
     },
@@ -166,7 +213,12 @@
       "id": "P16",
       "bloque": 4,
       "pregunta": "Armaste una tarjeta con un ícono, un título y un texto, y quieres moverla completa sin que se desacomoden sus partes. ¿Qué haces en Google Slides?",
-      "opciones": ["Las distribuyes verticalmente", "Las agrupas (Group)", "Las mandas al fondo (Send to back)", "Las copias en otra diapositiva"],
+      "opciones": [
+        "Las distribuyes verticalmente",
+        "Las agrupas (Group)",
+        "Las mandas al fondo (Send to back)",
+        "Las copias en otra diapositiva"
+      ],
       "correcta": 1,
       "explicacion": "Group une varios objetos para moverlos y escalarlos como uno solo. Diapositiva: Object Manipulation (Alignment + Distribution + Grouping)."
     },
@@ -174,23 +226,38 @@
       "id": "P17",
       "bloque": 4,
       "pregunta": "Tienes tres cuadros de texto apilados y quieres que todos empiecen exactamente en el mismo borde izquierdo. ¿Qué usas en Google Slides?",
-      "opciones": ["Alinear → Izquierda (Align left)", "Distribuir horizontalmente", "Rotar 90°", "Ordenar → Traer al frente"],
+      "opciones": [
+        "Alinear → Izquierda (Align left)",
+        "Distribuir horizontalmente",
+        "Rotar 90°",
+        "Ordenar → Traer al frente"
+      ],
       "correcta": 0,
       "explicacion": "Align left pone el borde izquierdo de todos los objetos seleccionados en la misma línea. Diapositiva: Object Manipulation (Alignment + Distribution + Grouping)."
     },
     {
       "id": "P18",
       "bloque": 4,
-      "pregunta": "Un rectángulo de fondo está tapando el texto de tu tarjeta. ¿Qué herramienta de Google Slides lo resuelve?",
-      "opciones": ["Agrupar (Group)", "Distribuir verticalmente", "Ordenar → Enviar al fondo (Order → Send to back)", "Alinear al centro"],
-      "correcta": 2,
-      "explicacion": "Order cambia qué objeto queda encima de cuál; al enviar el rectángulo al fondo, el texto vuelve a verse. Diapositiva: Object Manipulation."
+      "pregunta": "Quieres agregar sombra a una tarjeta en Google Slides siguiendo el estándar de NPNA. ¿Qué configuración usas?",
+      "opciones": [
+        "Opacidad 30%, ángulo 90°, distancia 2 y desenfoque (blur) 4",
+        "Opacidad 100%, ángulo 45°, distancia 10 y desenfoque 0",
+        "Opacidad 70%, ángulo 180°, distancia 5 y desenfoque 20",
+        "No se usan sombras en NPNA"
+      ],
+      "correcta": 0,
+      "explicacion": "La sombra estándar es de 30% de opacidad, ángulo de 90°, distancia 2 y radio de desenfoque 4. Diapositiva: Object Manipulation (Format Options)."
     },
     {
       "id": "P19",
       "bloque": 5,
       "pregunta": "Necesitas explicar cómo una solicitud de un cliente pasa por tres equipos distintos. ¿Qué marco visual eliges?",
-      "opciones": ["Comparison & Key Metrics", "Process & Workflow", "Grouped Information", "Un mapa geográfico"],
+      "opciones": [
+        "Comparison & Key Metrics",
+        "Process & Workflow",
+        "Grouped Information",
+        "Un mapa geográfico"
+      ],
       "correcta": 1,
       "explicacion": "Un recorrido entre equipos es una secuencia de pasos, así que va con Process & Workflow. Diapositiva: Choose the Right Visual Framework."
     },
@@ -198,7 +265,12 @@
       "id": "P20",
       "bloque": 5,
       "pregunta": "Quieres mostrar cómo evolucionaron las ventas de 2020 a 2025. Según el paso Visualize, ¿qué visual es el adecuado?",
-      "opciones": ["Un ícono o ilustración", "Un diagrama de flujo", "Una gráfica de barras o líneas", "Un párrafo con los números"],
+      "opciones": [
+        "Un ícono o ilustración",
+        "Un diagrama de flujo",
+        "Una gráfica de barras o líneas",
+        "Un párrafo con los números"
+      ],
       "correcta": 2,
       "explicacion": "Los datos de tendencia o comparación necesitan una gráfica; los procesos, un diagrama; los conceptos, un ícono. Diapositiva: 3. Visualize."
     },
@@ -206,7 +278,12 @@
       "id": "P21",
       "bloque": 5,
       "pregunta": "Debes presentar tres proveedores con su precio, tiempo de entrega y calificación para que el cliente elija uno. ¿Qué marco visual eliges?",
-      "opciones": ["Process & Workflow", "Comparison & Key Metrics", "Una línea de tiempo", "Un mapa geográfico"],
+      "opciones": [
+        "Process & Workflow",
+        "Comparison & Key Metrics",
+        "Una línea de tiempo",
+        "Un mapa geográfico"
+      ],
       "correcta": 1,
       "explicacion": "Comparar opciones con sus números clave es el caso de Comparison & Key Metrics; si importan los valores exactos, una tabla es lo más claro. Diapositiva: Choose the Right Visual Framework."
     },
@@ -214,43 +291,53 @@
       "id": "P22",
       "bloque": 5,
       "pregunta": "Tienes que mostrar las actividades de un proyecto con sus fechas de inicio, fin y responsables. ¿Qué visual es el adecuado?",
-      "opciones": ["Una gráfica de pastel", "Un timeline o diagrama de Gantt", "Una nube de palabras", "Un ícono por actividad"],
+      "opciones": [
+        "Una gráfica de pastel",
+        "Un timeline o diagrama de Gantt",
+        "Una nube de palabras",
+        "Un ícono por actividad"
+      ],
       "correcta": 1,
-      "explicacion": "Las actividades programadas en el tiempo se muestran con un timeline o un Gantt, donde las fechas y duraciones son la información principal. Diapositiva: Choose the Right Visual Framework."
+      "explicacion": "Las actividades programadas en el tiempo se muestran con un timeline o roadmap, usando jerarquía visual, color y alineación para que se lean claro. Diapositiva: Timelines & Project Roadmaps."
     },
     {
       "id": "P23",
       "bloque": 6,
       "pregunta": "Una diapositiva tiene un mensaje claro, pero su gráfica usa colores inconsistentes y el dato principal no tiene fuente. ¿Qué debes corregir antes de compartirla?",
-      "opciones": ["Solo reescribir el título", "Agregar más datos para reforzar el mensaje", "Aumentar el tamaño de la letra", "Aplicar los colores de NPNA y agregar la fuente y fecha del dato"],
+      "opciones": [
+        "Solo reescribir el título",
+        "Agregar más datos para reforzar el mensaje",
+        "Aumentar el tamaño de la letra",
+        "Aplicar los colores de NPNA y agregar la fuente y fecha del dato"
+      ],
       "correcta": 3,
       "explicacion": "Son errores de diseño y de precisión: aplica los estilos de NPNA y confirma la fuente y la fecha de cada dato. Diapositiva: Common Mistakes."
     },
     {
       "id": "P24",
       "bloque": 6,
-      "pregunta": "Tu contenido no cabe en una diapositiva y el texto ya está muy pequeño. ¿Qué es lo correcto?",
+      "pregunta": "Antes de enviar tu presentación, notas que los porcentajes de una gráfica de pastel suman 108%. Según Common Mistakes, ¿cómo lo corriges?",
       "opciones": [
-        "Bajar la letra a 5 pts para que quepa todo",
-        "Quitar la fuente de los datos para ganar espacio",
-        "Cambiar el layout (por ejemplo, a una tabla) o dividir el contenido en dos diapositivas",
-        "Borrar datos importantes sin avisar"
+        "Es un error de Accuracy: verificas los cálculos, revisas el texto y confirmas fuentes y fechas",
+        "Es un error de Design: cambias los colores de la gráfica",
+        "No importa, mientras el título sea claro",
+        "Quitas los porcentajes para que nadie lo note"
       ],
-      "correcta": 2,
-      "explicacion": "Nunca sacrifiques legibilidad ni fuentes: reorganiza el contenido o divídelo en más diapositivas. Diapositiva: Common Mistakes."
+      "correcta": 0,
+      "explicacion": "Los números que no cuadran son un error de Accuracy («¿resistirá un análisis a detalle?»): verifica los cálculos, revisa la ortografía y confirma fuentes y fechas. Diapositiva: Common Mistakes."
     },
     {
       "id": "P25",
       "bloque": 6,
-      "pregunta": "En una tabla de estatus marcas los proyectos atrasados solo con color rojo. ¿Qué mejora deberías hacer?",
+      "pregunta": "En el ejemplo Chart Makeover de importaciones, ¿cuál de estos cambios mejoró la gráfica?",
       "opciones": [
-        "Usar un rojo más intenso",
-        "Agregar también una etiqueta de texto, como «Atrasado», para no depender solo del color",
-        "Quitar el color y dejar todo en gris",
-        "Ponerle sombra a las celdas rojas"
+        "Mostrar las 15 categorías por separado para no perder información",
+        "Usar máximo 10 categorías (el resto agrupado en «Others» con nota al pie), los mismos decimales y que todo sume 100%",
+        "Quitar la leyenda para que la gráfica se vea más limpia",
+        "Darle un color distinto a cada país sin importar su relevancia"
       ],
       "correcta": 1,
-      "explicacion": "Un estatus crítico no debe comunicarse solo con color: agrega una etiqueta clara para que cualquiera lo entienda, incluso impreso en blanco y negro. Diapositiva: Common Mistakes."
+      "explicacion": "Los 8 cambios del makeover: leyenda clara, suma 100%, colores con propósito, mismos decimales, máximo 10 categorías, total al centro, nota al pie e insights reales. Diapositiva: Example: Chart Makeover - Trade Imports."
     }
   ]
 }
