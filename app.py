@@ -1,7 +1,9 @@
 """
 Cuestionario interactivo · Design Onboarding (demo)
 
-- Para cambiar las preguntas, edita solo preguntas.json.
+- Para cambiar las preguntas, edita solo preguntas.json (es el banco completo).
+- En cada intento se eligen al azar "preguntas_por_intento" preguntas del banco
+  (al menos una por bloque), se mezcla su orden y también el de sus opciones.
 - Los resultados se guardan en Google Sheets (pestaña Resultados) y la calificación
   del onboarding en la pestaña Feedback.
   Las claves van en Streamlit Cloud → Settings → Secrets (ver secrets_ejemplo.toml).
@@ -31,12 +33,12 @@ st.markdown(
 )
 
 DATOS = json.loads((Path(__file__).parent / "preguntas.json").read_text(encoding="utf-8"))
-PREGUNTAS = DATOS["preguntas"]
+BANCO = DATOS["preguntas"]                    # banco completo de preguntas
 BLOQUES = DATOS["bloques"]
 MINIMA = DATOS.get("calificacion_minima", 80)
 DOMINIO = DATOS.get("dominio_permitido", "").strip().lower().lstrip("@")  # "" = cualquier correo
 LETRAS = "abcdefgh"
-N = len(PREGUNTAS)
+N = min(DATOS.get("preguntas_por_intento", 10), len(BANCO))   # preguntas por intento
 ZONA = ZoneInfo("America/Mexico_City")
 CORREO_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
@@ -64,24 +66,42 @@ def secreto(seccion: str):
         return None
 
 
+def elegir_preguntas() -> list[dict]:
+    """Elige N preguntas al azar del banco: primero una por bloque (para que el
+    resultado por bloque tenga sentido), luego completa al azar y mezcla el orden."""
+    por_bloque: dict[int, list[int]] = {}
+    for k, p in enumerate(BANCO):
+        por_bloque.setdefault(p["bloque"], []).append(k)
+    bloques = random.sample(list(por_bloque), min(N, len(por_bloque)))
+    elegidas = [random.choice(por_bloque[b]) for b in bloques]
+    resto = [k for k in range(len(BANCO)) if k not in elegidas]
+    elegidas += random.sample(resto, N - len(elegidas))
+    random.shuffle(elegidas)
+    return [BANCO[k] for k in elegidas]
+
+
 def reiniciar() -> None:
-    """Deja la app lista para un intento nuevo (con opciones barajadas)."""
+    """Deja la app lista para un intento nuevo (preguntas y opciones barajadas)."""
     st.session_state.etapa = "inicio"
     st.session_state.idx = 0
+    st.session_state.preguntas = elegir_preguntas()   # las N preguntas de este intento
+    st.session_state.intento = random.getrandbits(32)  # clave única para los widgets de este intento
     st.session_state.respuestas = [None] * N      # índice original elegido por pregunta
     st.session_state.respondida = False
-    st.session_state.orden = [random.sample(range(len(p["opciones"])), len(p["opciones"])) for p in PREGUNTAS]
+    st.session_state.orden = [random.sample(range(len(p["opciones"])), len(p["opciones"]))
+                              for p in st.session_state.preguntas]
     st.session_state.guardado = None              # None = pendiente, "ok", "sin_config" o texto de error
     st.session_state.fecha = None
 
 
-if "etapa" not in st.session_state:
+if "etapa" not in st.session_state or "preguntas" not in st.session_state:
     reiniciar()
     st.session_state.nombre = ""
     st.session_state.correo = ""
     st.session_state.feedback = None              # None = pendiente, "ok" o texto de error
 
 ss = st.session_state
+PREGUNTAS = ss.preguntas                          # preguntas del intento actual
 
 
 def texto_opcion(i_preg: int, i_opcion: int) -> str:
@@ -130,7 +150,8 @@ def fila_para_sheet(res: dict) -> tuple[list[str], list]:
     for k, p in enumerate(PREGUNTAS):
         r = ss.respuestas[k]
         encabezados.append(f"Pregunta {k + 1}")
-        valores.append(("✓ " if r == p["correcta"] else "✗ ") + p["opciones"][r])
+        # Como las preguntas cambian en cada intento, se anota el id de la pregunta
+        valores.append(f"{p.get('id', '')} · " + ("✓ " if r == p["correcta"] else "✗ ") + p["opciones"][r])
     encabezados += ["Resultado", "Fecha"]
     valores += ["Aprobado" if res["aprobo"] else "Por reforzar", ss.fecha]
     return encabezados, valores
@@ -191,7 +212,8 @@ if ss.etapa == "inicio":
     npna.caja("importante", DATOS["aviso"], etiqueta="¡Importante!")
     npna.caja(
         "recomendacion",
-        f"{N} preguntas de opción múltiple. Después de cada respuesta verás si acertaste y por qué. "
+        f"{N} preguntas de opción múltiple elegidas al azar de un banco de {len(BANCO)}, así que cada "
+        f"intento es distinto. Después de cada respuesta verás si acertaste y por qué. "
         f"Para aprobar necesitas {MINIMA}% o más.",
         etiqueta="Cómo funciona",
     )
@@ -232,7 +254,7 @@ elif ss.etapa == "quiz":
         f"{i + 1}. {p['pregunta']}",
         options=etiquetas,
         index=None if ss.respuestas[i] is None else ss.orden[i].index(ss.respuestas[i]),
-        key=f"radio_{i}",
+        key=f"radio_{ss.intento}_{i}",
         disabled=ss.respondida,
     )
     eleccion = None if marcada is None else ss.orden[i][etiquetas.index(marcada)]
