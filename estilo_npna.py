@@ -119,7 +119,6 @@ LOGO_BLANCO_PATH = ASSETS / "npna_logo_blanco.png"   # logo oficial para fondos 
 N_PATH = ASSETS / "npna_n.png"                       # solo la 'N', para el pie de página
 
 
-@st.cache_data
 def _base64(ruta: str) -> str:
     """Lee una imagen y la convierte a base64 para incrustarla en HTML."""
     return base64.b64encode(Path(ruta).read_bytes()).decode()
