@@ -177,6 +177,14 @@ html, body, .stApp, [class*="css"], button, input, textarea, select,
     font-family: '{FUENTE}', sans-serif !important;
     color: {P['marino']};
 }}
+/* Questrial en TODO el texto (incluye radios, alertas, menús y tooltips) */
+.stApp *, [data-baseweb="popover"] *, [data-baseweb="tooltip"] *, [data-testid="stToast"] * {{
+    font-family: '{FUENTE}', sans-serif !important;
+}}
+/* ...excepto los íconos de Streamlit, que usan su propia fuente */
+.stApp [data-testid="stIconMaterial"], [data-baseweb="popover"] [data-testid="stIconMaterial"] {{
+    font-family: 'Material Symbols Rounded' !important;
+}}
 .stApp {{ background: {P['blanco']}; }}
 .block-container {{ padding-top: 2rem; padding-bottom: 4rem; max-width: 860px; }}
 
