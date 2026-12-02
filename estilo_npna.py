@@ -336,7 +336,7 @@ def encabezado(titulo: str, subtitulo: str = "", pasos: list[str] | None = None,
             t = f"{i}. {p}"
             partes.append(f"<b>{t}</b>" if i == paso_actual else t)
         migas = f'<div class="npna-pasos">{" · ".join(partes)}</div>'
-    marca = logo_npna(44) if logo else ""
+    marca = logo_npna(56) if logo else ""
     _html(f"""
         <div class="npna-header"><div>{marca}</div>{migas}</div>
         <p class="npna-titulo">{titulo}</p>
@@ -349,7 +349,7 @@ def portada(titulo: str, subtitulo: str = "") -> None:
     """Bloque de portada con el degradado marino → rojo → amarillo y el logo en blanco."""
     _html(f"""
         <div class="npna-portada">
-            {logo_npna(52, color_texto=PALETA['blanco'])}
+            {logo_npna(42, color_texto=PALETA['blanco'])}
             <p class="t">{titulo}</p>
             {f'<p class="s">{subtitulo}</p>' if subtitulo else ''}
         </div>
