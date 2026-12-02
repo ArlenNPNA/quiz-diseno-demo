@@ -113,23 +113,34 @@ SOMBRA = "0 2px 8px rgba(20, 33, 74, 0.12)"
 # ---------------------------------------------------------------------------
 # 3. LOGO
 # ---------------------------------------------------------------------------
-LOGO_PATH = Path(__file__).parent / "assets" / "npna_logo.png"
+ASSETS = Path(__file__).parent / "assets"
+LOGO_PATH = ASSETS / "npna_logo.png"                 # logo oficial (texto azul marino)
+LOGO_BLANCO_PATH = ASSETS / "npna_logo_blanco.png"   # logo oficial para fondos oscuros
+N_PATH = ASSETS / "npna_n.png"                       # solo la 'N', para el pie de página
 
 
 @st.cache_data
-def _logo_base64() -> str:
-    """Lee el logo oficial (assets/npna_logo.png) y lo convierte a base64."""
-    return base64.b64encode(LOGO_PATH.read_bytes()).decode()
+def _base64(ruta: str) -> str:
+    """Lee una imagen y la convierte a base64 para incrustarla en HTML."""
+    return base64.b64encode(Path(ruta).read_bytes()).decode()
 
 
 def logo_npna(alto: int = 40, color_texto: str = PALETA["marino"], solo_n: bool = False) -> str:
     """Logo NPNA oficial (PNG) respetando su proporción original.
 
-    Si se pide solo la 'N' o el logo en otro color (ej. blanco sobre fondo
-    oscuro), se usa la versión dibujada en SVG.
+    - Normal: logo con texto azul marino (fondos claros).
+    - color_texto=blanco: versión blanca (fondos oscuros, ej. portada).
+    - solo_n=True: solo la 'N' con sus colores (pie de página).
+    Si falta la imagen, usa la versión dibujada en SVG como respaldo.
     """
-    if not solo_n and color_texto == PALETA["marino"] and LOGO_PATH.exists():
-        return (f'<img src="data:image/png;base64,{_logo_base64()}" alt="NPNA" '
+    if solo_n:
+        ruta = N_PATH
+    elif color_texto == PALETA["marino"]:
+        ruta = LOGO_PATH
+    else:
+        ruta = LOGO_BLANCO_PATH
+    if ruta.exists():
+        return (f'<img src="data:image/png;base64,{_base64(str(ruta))}" alt="NPNA" '
                 f'style="height:{alto}px; width:auto; display:block;">')
     colores = [PALETA["rojo"], PALETA["naranja"], PALETA["amarillo"], PALETA["marino"]]
     lineas = []
