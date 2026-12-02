@@ -1,0 +1,366 @@
+{
+  "nombre_documento": "NPNA Banco de preguntas · Design Onboarding",
+  "encabezado": "NPNA Banco de preguntas · Design Onboarding CONFIDENCIAL — SOLO USO INTERNO",
+  "titulo": "Banco de preguntas · Design Knowledge Check",
+  "subtitulo": "Documento para revisión  |  Noviembre 2026",
+  "pie": {
+    "pagina": "Página",
+    "de": "de"
+  },
+  "bloques": [
+    {
+      "tipo": "parrafo",
+      "texto": "Este documento reúne las 25 preguntas del banco del Design Knowledge Check, el cuestionario final del Design Onboarding. En cada intento, la app elige 10 preguntas al azar. La respuesta correcta está marcada en **negritas** con ✓. Por favor, dejen sus comentarios directamente en el documento."
+    },
+    {
+      "tipo": "seccion",
+      "texto": "Bloque 1: Principios"
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P01. ¿Qué principio de diseño consiste en hacer que un elemento destaque para que el ojo sepa exactamente dónde mirar primero?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "**a) Énfasis (Emphasis) ✓**",
+        "b) Balance",
+        "c) Ritmo (Rhythm)",
+        "d) Unidad (Unity)"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P02. En cada tarjeta pones el título y su dato muy cerca, y dejas espacio entre una tarjeta y otra. ¿Qué ley de Gestalt estás aplicando?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "a) Cierre (Closure)",
+        "b) Continuidad (Continuity)",
+        "**c) Proximidad (Proximity) ✓**",
+        "d) Pregnancia (Pregnanz)"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P03. Tu diapositiva tiene todo el contenido amontonado del lado izquierdo y el derecho se ve vacío. ¿Qué principio de diseño estás descuidando?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "a) Énfasis (Emphasis)",
+        "**b) Balance ✓**",
+        "c) Ritmo (Rhythm)",
+        "d) Variedad (Variety)"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P04. En un diagrama, todos los pasos que están en riesgo tienen el mismo color y la misma forma, y la audiencia los entiende como un solo grupo aunque estén separados. ¿Qué ley de Gestalt explica esto?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "**a) Semejanza (Similarity) ✓**",
+        "b) Proximidad (Proximity)",
+        "c) Continuidad (Continuity)",
+        "d) Cierre (Closure)"
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "texto": "Bloque 2: Estándares NPNA"
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P05. ¿Cuál es la tipografía oficial de NPNA y el tamaño estándar de los títulos?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "a) Montserrat, 24 pts",
+        "**b) Questrial, 20 pts ✓**",
+        "c) Arial, 20 pts",
+        "d) Questrial, 32 pts"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P06. Vas a usar el Transformation Lifecycle de NPNA en una presentación, pero el proyecto solo trabaja en una o algunas de sus etapas, no en todas. ¿Qué haces con el diagrama?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "**a) Apagas las etapas que no se usan y coloreas solo las etapas en las que se trabaja ✓**",
+        "b) Borras las etapas que no se usan para que el diagrama quede más limpio",
+        "c) Dejas todas las etapas con su color y lo explicas de palabra",
+        "d) Cambias el orden de las etapas para que las del proyecto queden primero"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P07. ¿Qué colores se usan para el texto en los materiales de NPNA?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "a) Negro #000000, para tener más contraste",
+        "**b) Azul: #14214A o #1C3B6B ✓**",
+        "c) Naranja #F58120 o amarillo #FFCB05",
+        "d) Rojo #ED1C24"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P08. Al agregar íconos a tu presentación, ¿qué regla debes seguir?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "**a) Mantener un mismo estilo visual de íconos de la portada al cierre, sin mezclar estilos en una diapositiva ✓**",
+        "b) Usar un estilo distinto de ícono en cada diapositiva para darle variedad",
+        "c) Poner un ícono junto a cada bullet",
+        "d) Usar íconos de muchos colores para que llamen la atención"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P09. Vas a empezar un documento nuevo. Según las Template Rules, ¿qué es lo correcto?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "a) Reutilizar un archivo viejo de otro proyecto y cambiarle el contenido",
+        "**b) Hacer una copia desde la carpeta Design NPNA Way y no editar los logos, colores ni fondos de la plantilla ✓**",
+        "c) Usar una portada de un estilo y separadores de otro estilo",
+        "d) Cambiar el fondo de la plantilla para que combine con el tema"
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "texto": "Bloque 3: Slideology"
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P10. Según el paso Define, ¿qué diferencia hay entre el título principal de una diapositiva y su one-liner (el subtítulo)?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "**a) El título hace la afirmación (el takeaway) y el one-liner la respalda con información: explica por qué importa ✓**",
+        "b) El one-liner solo es una introducción que anuncia el tema de la diapositiva",
+        "c) El one-liner repite el título con otras palabras para reforzarlo",
+        "d) El título lleva el tema y el one-liner lleva la fuente de los datos"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P11. El título de tu diapositiva es «Las ventas crecieron 18% en 2025». ¿Cuál es el mejor one-liner?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "a) En esta diapositiva veremos los resultados de ventas",
+        "b) Resultados de ventas",
+        "**c) La región Norte aportó 60% del crecimiento, impulsada por los nuevos clientes corporativos ✓**",
+        "d) Las ventas crecieron 18% en 2025"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P12. Tienes un párrafo largo con cuatro datos importantes. Según el paso Simplify, ¿qué haces?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "**a) Lo conviertes en encabezados cortos, cada uno con su dato clave ✓**",
+        "b) Reduces el tamaño de letra para que quepa todo",
+        "c) Lo dejas igual y lo lees en voz alta",
+        "d) Agregas más datos para dar contexto"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P13. ¿Cuál es el orden correcto de los cuatro pasos de Slideology?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "a) Design → Visualize → Simplify → Define",
+        "**b) Define → Simplify → Visualize → Design ✓**",
+        "c) Simplify → Define → Design → Visualize",
+        "d) Visualize → Define → Design → Simplify"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P14. Ya definiste tu mensaje, lo simplificaste y elegiste la gráfica. ¿Qué haces en el paso Design?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "a) Cambias el mensaje para que se vea más interesante",
+        "**b) Usas los mismos colores, fuentes e íconos en toda la presentación, das a título, subtítulo y cuerpo su propio tamaño y revisas cada detalle ✓**",
+        "c) Agregas animaciones a todos los elementos",
+        "d) Llenas los espacios vacíos con imágenes decorativas"
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "texto": "Bloque 4: Google Slides"
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P15. Tienes cuatro tarjetas en una fila, pero el espacio entre ellas no es igual. ¿Qué herramienta de Google Slides usas para que queden a la misma distancia?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "a) Agrupar (Group)",
+        "**b) Distribuir horizontalmente (Distribute horizontally) ✓**",
+        "c) Rotar (Rotate)",
+        "d) Ordenar → Traer al frente (Order)"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P16. Armaste una tarjeta con un ícono, un título y un texto, y quieres moverla completa sin que se desacomoden sus partes. ¿Qué haces en Google Slides?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "a) Las distribuyes verticalmente",
+        "**b) Las agrupas (Group) ✓**",
+        "c) Las mandas al fondo (Send to back)",
+        "d) Las copias en otra diapositiva"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P17. Tienes tres cuadros de texto apilados y quieres que todos empiecen exactamente en el mismo borde izquierdo. ¿Qué usas en Google Slides?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "**a) Alinear → Izquierda (Align left) ✓**",
+        "b) Distribuir horizontalmente",
+        "c) Rotar 90°",
+        "d) Ordenar → Traer al frente"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P18. Quieres agregar sombra a una tarjeta en Google Slides siguiendo el estándar de NPNA. ¿Qué configuración usas?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "**a) Opacidad 30%, ángulo 90°, distancia 2 y desenfoque (blur) 4 ✓**",
+        "b) Opacidad 100%, ángulo 45°, distancia 10 y desenfoque 0",
+        "c) Opacidad 70%, ángulo 180°, distancia 5 y desenfoque 20",
+        "d) No se usan sombras en NPNA"
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "texto": "Bloque 5: Marcos visuales"
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P19. Necesitas explicar cómo una solicitud de un cliente pasa por tres equipos distintos. ¿Qué marco visual eliges?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "a) Comparison & Key Metrics",
+        "**b) Process & Workflow ✓**",
+        "c) Grouped Information",
+        "d) Un mapa geográfico"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P20. Quieres mostrar cómo evolucionaron las ventas de 2020 a 2025. Según el paso Visualize, ¿qué visual es el adecuado?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "a) Un ícono o ilustración",
+        "b) Un diagrama de flujo",
+        "**c) Una gráfica de barras o líneas ✓**",
+        "d) Un párrafo con los números"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P21. Debes presentar tres proveedores con su precio, tiempo de entrega y calificación para que el cliente elija uno. ¿Qué marco visual eliges?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "a) Process & Workflow",
+        "**b) Comparison & Key Metrics ✓**",
+        "c) Una línea de tiempo",
+        "d) Un mapa geográfico"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P22. Tienes que mostrar las actividades de un proyecto con sus fechas de inicio, fin y responsables. ¿Qué visual es el adecuado?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "a) Una gráfica de pastel",
+        "**b) Un timeline o diagrama de Gantt ✓**",
+        "c) Una nube de palabras",
+        "d) Un ícono por actividad"
+      ]
+    },
+    {
+      "tipo": "seccion",
+      "texto": "Bloque 6: Calidad"
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P23. Una diapositiva tiene un mensaje claro, pero su gráfica usa colores inconsistentes y el dato principal no tiene fuente. ¿Qué debes corregir antes de compartirla?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "a) Solo reescribir el título",
+        "b) Agregar más datos para reforzar el mensaje",
+        "c) Aumentar el tamaño de la letra",
+        "**d) Aplicar los colores de NPNA y agregar la fuente y fecha del dato ✓**"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P24. Antes de enviar tu presentación, notas que los porcentajes de una gráfica de pastel suman 108%. Según Common Mistakes, ¿cómo lo corriges?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "**a) Es un error de Accuracy: verificas los cálculos, revisas el texto y confirmas fuentes y fechas ✓**",
+        "b) Es un error de Design: cambias los colores de la gráfica",
+        "c) No importa, mientras el título sea claro",
+        "d) Quitas los porcentajes para que nadie lo note"
+      ]
+    },
+    {
+      "tipo": "subtitulo",
+      "texto": "P25. En el ejemplo Chart Makeover de importaciones, ¿cuál de estos cambios mejoró la gráfica?"
+    },
+    {
+      "tipo": "vinetas",
+      "items": [
+        "a) Mostrar las 15 categorías por separado para no perder información",
+        "**b) Usar máximo 10 categorías (el resto agrupado en «Others» con nota al pie), los mismos decimales y que todo sume 100% ✓**",
+        "c) Quitar la leyenda para que la gráfica se vea más limpia",
+        "d) Darle un color distinto a cada país sin importar su relevancia"
+      ]
+    }
+  ],
+  "numerar_secciones": false
+}

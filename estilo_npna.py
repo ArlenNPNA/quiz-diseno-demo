@@ -25,6 +25,9 @@ Todas las funciones que reciben texto aceptan HTML sencillo (<b>, <i>, <br>).
 
 from __future__ import annotations
 
+import base64
+from pathlib import Path
+
 import streamlit as st
 
 # ---------------------------------------------------------------------------
@@ -49,7 +52,7 @@ PALETA = {
     "naranja":       "#F58120",  # acento principal: íconos, círculos, viñetas
     "naranja_vivo":  "#FF7500",
     "amarillo":      "#FFCB05",
-    "rojo":          "#ED1C24",
+    "rojo":          "#C22026",
     "rojo_teja":     "#DA572F",
     "verde":         "#006838",
     "verde_claro":   "#3BB54A",
@@ -110,12 +113,24 @@ SOMBRA = "0 2px 8px rgba(20, 33, 74, 0.12)"
 # ---------------------------------------------------------------------------
 # 3. LOGO
 # ---------------------------------------------------------------------------
-def logo_npna(alto: int = 40, color_texto: str = PALETA["marino"], solo_n: bool = False) -> str:
-    """Logo NPNA como SVG: la 'N' de franjas de colores + 'PNA'.
+LOGO_PATH = Path(__file__).parent / "assets" / "npna_logo.png"
 
-    Es una recreación aproximada. Si tienes el PNG/SVG oficial, úsalo con
-    st.image("logo.png") en su lugar.
+
+@st.cache_data
+def _logo_base64() -> str:
+    """Lee el logo oficial (assets/npna_logo.png) y lo convierte a base64."""
+    return base64.b64encode(LOGO_PATH.read_bytes()).decode()
+
+
+def logo_npna(alto: int = 40, color_texto: str = PALETA["marino"], solo_n: bool = False) -> str:
+    """Logo NPNA oficial (PNG) respetando su proporción original.
+
+    Si se pide solo la 'N' o el logo en otro color (ej. blanco sobre fondo
+    oscuro), se usa la versión dibujada en SVG.
     """
+    if not solo_n and color_texto == PALETA["marino"] and LOGO_PATH.exists():
+        return (f'<img src="data:image/png;base64,{_logo_base64()}" alt="NPNA" '
+                f'style="height:{alto}px; width:auto; display:block;">')
     colores = [PALETA["rojo"], PALETA["naranja"], PALETA["amarillo"], PALETA["marino"]]
     lineas = []
     for i in range(4):
