@@ -386,7 +386,8 @@ else:
             st.link_button("Ver el resultado en Google Slides", EJERCICIO_RESULTADO_URL)
         else:
             npna.caja("importante", "Antes de pegar tu liga, en Google Slides da clic en <b>Compartir</b> y "
-                      "permite que cualquier persona de NPNA con el enlace pueda verla.", etiqueta="Antes de enviar")
+                      "permite que cualquier persona de NPNA con el enlace pueda <b>comentar</b>. Así Kate podrá "
+                      "dejarte su retroalimentación directo en tu slide.", etiqueta="Antes de enviar")
             liga = st.text_input("Liga de tu ejercicio en Google Slides", key="liga_ejercicio",
                                  placeholder="https://docs.google.com/presentation/d/...")
             liga_ok = bool(SLIDES_RE.match(liga.strip()))
