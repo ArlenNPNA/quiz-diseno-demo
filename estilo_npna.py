@@ -326,14 +326,20 @@ a {{ color: {P['marino']} !important; text-decoration: underline; }}
 .npna-revision .ok {{ color:{P['verde']}; }} .npna-revision .no {{ color:{P['rojo']}; }}
 .npna-revision .exp {{ color:{P['gris_texto']}; margin-top:4px; }}
 
-.npna-tabla-wrap {{ overflow-x:auto; margin: 8px 0 16px; border:1px solid {P['gris_linea']};
-    border-radius:{RADIO['caja']}; }}
+.npna-tabla-wrap {{ overflow-x:auto; margin: 4px 0 8px; border:none; }}
+/* Solo líneas horizontales entre filas: sin divisiones verticales ni línea arriba/abajo */
+.npna-tabla, .npna-tabla th, .npna-tabla td, .npna-tabla tr {{ border:none !important; }}
 .npna-tabla {{ width:100%; border-collapse:collapse; font-size:14px; color:{P['marino']}; }}
 .npna-tabla th {{ background:{P['marino_barra']}; color:{P['blanco']} !important; text-align:left;
     font-weight:700; padding:10px 12px; white-space:nowrap; }}
-.npna-tabla td {{ padding:9px 12px; border-top:1px solid {P['gris_linea']}; vertical-align:top;
-    line-height:1.4; color:{P['marino']}; }}
-.npna-tabla tr:nth-child(even) td {{ background:{P['fondo_tarjeta']}; }}
+.npna-tabla td {{ padding:9px 12px; vertical-align:top; line-height:1.4; color:{P['marino']};
+    background:{P['blanco']}; }}
+.npna-tabla tbody tr + tr td {{ border-top:1px solid {P['gris_linea']} !important; }}
+.npna-tabla tbody tr:nth-child(even) td {{ background:#F6F8F9; }}
+/* El fondo también en la fila, para que no se vean rayitas entre celdas */
+.npna-tabla thead tr {{ background:{P['marino_barra']}; }}
+.npna-tabla tbody tr {{ background:{P['blanco']}; }}
+.npna-tabla tbody tr:nth-child(even) {{ background:#F6F8F9; }}
 .npna-tabla td.ok {{ color:{P['verde']}; font-weight:700; white-space:nowrap; }}
 .npna-tabla td.no {{ color:{P['rojo']}; font-weight:700; white-space:nowrap; }}
 

@@ -351,11 +351,12 @@ else:
              for b, (nombre, (ok, t)) in enumerate(res["por_bloque"].items(), start=1)]
     npna.tarjeta("<br>".join(filas), variante="gris")
 
-    # Matriz de resultados
-    npna.titulo_seccion("Tus respuestas", "Una fila por pregunta")
-    npna.tabla(df)
+    # Respuestas y explicaciones (cada una se despliega con su pestaña)
+    npna.titulo_seccion("Revisa aquí tus respuestas y las explicaciones")
+    with st.expander("Tus respuestas"):
+        npna.tabla(df)
 
-    with st.expander("Revisa la explicación de cada pregunta"):
+    with st.expander("Explicación de cada pregunta"):
         for k, p in enumerate(PREGUNTAS):
             npna.revision(
                 k + 1, p["pregunta"],
