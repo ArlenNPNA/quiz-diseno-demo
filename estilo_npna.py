@@ -204,7 +204,24 @@ a {{ color: {P['turquesa']} !important; }}
 .stButton > button:hover, .stFormSubmitButton > button:hover, .stDownloadButton > button:hover {{
     background: {P['blanco']}; color: {P['marino_barra']} !important; border-color: {P['marino_barra']};
 }}
-.stButton > button p, .stFormSubmitButton > button p {{ color: inherit !important; }}
+/* El texto del botón siempre toma el color del botón: blanco sobre azul, azul sobre blanco */
+.stButton > button p, .stFormSubmitButton > button p, .stDownloadButton > button p,
+.stButton > button [data-testid="stMarkdownContainer"],
+.stFormSubmitButton > button [data-testid="stMarkdownContainer"],
+.stDownloadButton > button [data-testid="stMarkdownContainer"],
+.stLinkButton > a p, .stLinkButton > a [data-testid="stMarkdownContainer"] {{ color: inherit !important; }}
+/* Botón de enlace (ej. "Ver el resultado en Google Slides"): mismo estilo píldora */
+.stLinkButton > a {{
+    background: {P['marino_barra']}; color: {P['blanco']} !important;
+    border: 1.5px solid {P['marino_barra']}; border-radius: {RADIO['pildora']};
+    padding: 0.55rem 1.6rem; font-size: 15px; transition: all .15s ease;
+}}
+.stLinkButton > a:hover {{ background: {P['blanco']}; color: {P['marino_barra']} !important; }}
+/* Botones desactivados: gris claro con texto gris, para que se note que aún no se pueden usar */
+.stButton > button:disabled, .stFormSubmitButton > button:disabled {{
+    background: {P['fondo_tarjeta']} !important; color: {P['gris_suave']} !important;
+    border-color: {P['gris_linea']} !important;
+}}
 /* Botón secundario: solo contorno ("Learn More") */
 .stButton > button[kind="secondary"] {{
     background: transparent; color: {P['marino_barra']} !important;
