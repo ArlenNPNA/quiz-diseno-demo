@@ -35,7 +35,7 @@
         "Cierre (Closure)",
         "Continuidad (Continuity)",
         "Proximidad (Proximity)",
-        "Pregnancia (Pregnanz)"
+        "Pregnancia (Pregnancia | Prägnanz)"
       ],
       "correcta": 2,
       "explicacion": "Proximity: los elementos que están cerca se leen como un solo grupo. Diapositiva: Gestalt Laws."
@@ -98,22 +98,22 @@
       "pregunta": "¿Qué colores se usan para el texto en los materiales de NPNA?",
       "opciones": [
         "Negro #000000, para tener más contraste",
-        "Azul: #14214A o #1C3B6B",
-        "Naranja #F58120 o amarillo #FFCB05",
-        "Rojo #ED1C24"
+        "Azul: #14214A",
+        "El color de la fuente del cliente",
+        "El líder lo define al inicio del proyecto"
       ],
       "correcta": 1,
-      "explicacion": "El azul es el color principal de NPNA: el texto va en #14214A o #1C3B6B. En NPNA no se usa el color negro. Diapositiva: NPNA Basics."
+      "explicacion": "El texto en los materiales de NPNA va en azul #14214A. No se usa negro ni el color del cliente. Diapositiva: NPNA Basics."
     },
     {
       "id": "P08",
       "bloque": 2,
       "pregunta": "Al agregar íconos a tu presentación, ¿qué regla debes seguir?",
       "opciones": [
-        "Mantener un mismo estilo visual de íconos de la portada al cierre, sin mezclar estilos en una diapositiva",
-        "Usar un estilo distinto de ícono en cada diapositiva para darle variedad",
+        "Mantener un mismo estilo visual de íconos desde la portada al cierre, sin mezclar estilos en una diapositiva",
+        "Se pueden combinar estilos siempre y cuando sean del mismo color",
         "Poner un ícono junto a cada bullet",
-        "Usar íconos de muchos colores para que llamen la atención"
+        "Usar íconos de muchos colores"
       ],
       "correcta": 0,
       "explicacion": "One Story, One Voice: mismos colores, fuentes e íconos de la portada al cierre, y nunca mezclar estilos en una diapositiva. Al insertar íconos, mantén un estilo visual consistente. Diapositivas: 4. Design e Icons for Slides & Docs."
@@ -124,38 +124,38 @@
       "pregunta": "Vas a empezar un documento nuevo. Según las Template Rules, ¿qué es lo correcto?",
       "opciones": [
         "Reutilizar un archivo viejo de otro proyecto y cambiarle el contenido",
-        "Hacer una copia desde la carpeta Design NPNA Way y no editar los logos, colores ni fondos de la plantilla",
-        "Usar una portada de un estilo y separadores de otro estilo",
-        "Cambiar el fondo de la plantilla para que combine con el tema"
+        "Crear una copia de la plantilla ubicada en la carpeta Design NPNA Way",
+        "Realizar mi propia plantilla desde cero con el estilo del cliente",
+        "Combinar estilos entre plantillas para que se vea mejor"
       ],
       "correcta": 1,
-      "explicacion": "Start from the folder: siempre haz una copia desde Design NPNA Way, no reutilices archivos viejos. Don't edit the base: deja logos, colores y fondos como están. Pick one style: usa el mismo estilo de portada y separadores en todo el documento. Diapositiva: Template Rules."
+      "explicacion": "Start from the folder: siempre haz una copia de la plantilla desde la carpeta Design NPNA Way. No reutilices archivos viejos, no hagas tu propia plantilla y no mezcles estilos. Diapositiva: Template Rules."
     },
     {
       "id": "P10",
       "bloque": 3,
-      "pregunta": "Según el paso Define, ¿qué diferencia hay entre el título principal de una diapositiva y su one-liner (el subtítulo)?",
+      "pregunta": "En una diapositiva, ¿qué función cumple el one-liner en relación con el título principal?",
       "opciones": [
-        "El título hace la afirmación (el takeaway) y el one-liner la respalda con información: explica por qué importa",
-        "El one-liner solo es una introducción que anuncia el tema de la diapositiva",
-        "El one-liner repite el título con otras palabras para reforzarlo",
-        "El título lleva el tema y el one-liner lleva la fuente de los datos"
+        "Presenta el tema de la diapositiva con otras palabras para reforzar el título.",
+        "Complementa el mensaje principal aportando contexto, evidencia o información que explica por qué importa.",
+        "Introduce el tema que se desarrollará en la siguiente diapositiva.",
+        "Presenta la fuente de información utilizada para elaborar la diapositiva."
       ],
-      "correcta": 0,
-      "explicacion": "Your Title Is the Takeaway: di la idea, no el tema. The One-Liner Backs It Up: el título hace la afirmación y el one-liner explica por qué importa; es el elevator pitch de la diapositiva. Un one-liner que solo menciona el tema es un error común. Diapositivas: 1. Define y Common Mistakes."
+      "correcta": 1,
+      "explicacion": "The One-Liner Backs It Up: el título hace la afirmación y el one-liner la complementa con contexto o evidencia que explica por qué importa. No repite el título, no anuncia la siguiente diapositiva y no es la fuente. Diapositiva: 1. Define."
     },
     {
       "id": "P11",
       "bloque": 3,
-      "pregunta": "El título de tu diapositiva es «Las ventas crecieron 18% en 2025». ¿Cuál es el mejor one-liner?",
+      "pregunta": "El título de tu diapositiva es «Crecimiento de las ventas en 2025». ¿Cuál es el mejor one-liner?",
       "opciones": [
         "En esta diapositiva veremos los resultados de ventas",
         "Resultados de ventas",
         "La región Norte aportó 60% del crecimiento, impulsada por los nuevos clientes corporativos",
-        "Las ventas crecieron 18% en 2025"
+        "Las ventas crecieron durante 2025 gracias al desempeño de las distintas regiones."
       ],
       "correcta": 2,
-      "explicacion": "Un buen one-liner respalda el título con información: explica de dónde viene el crecimiento y por qué importa. «En esta diapositiva veremos…» solo anuncia el tema y repetir el título no aporta nada. Diapositiva: 1. Define."
+      "explicacion": "Un buen one-liner respalda el título con información concreta: explica de dónde viene el crecimiento. «En esta diapositiva veremos…» solo anuncia el tema y una frase general no aporta evidencia. Diapositiva: 1. Define."
     },
     {
       "id": "P12",
@@ -164,8 +164,8 @@
       "opciones": [
         "Lo conviertes en encabezados cortos, cada uno con su dato clave",
         "Reduces el tamaño de letra para que quepa todo",
-        "Lo dejas igual y lo lees en voz alta",
-        "Agregas más datos para dar contexto"
+        "Lo dejas igual para que toda la información esté disponible para el cliente",
+        "No se aplica ninguna corrección"
       ],
       "correcta": 0,
       "explicacion": "Si la audiencia está leyendo, no está escuchando: convierte las oraciones en encabezados. Diapositiva: 2. Simplify."
@@ -175,10 +175,10 @@
       "bloque": 3,
       "pregunta": "¿Cuál es el orden correcto de los cuatro pasos de Slideology?",
       "opciones": [
-        "Design → Visualize → Simplify → Define",
-        "Define → Simplify → Visualize → Design",
-        "Simplify → Define → Design → Visualize",
-        "Visualize → Define → Design → Simplify"
+        "Design, Visualize, Simplify, Define",
+        "Define, Simplify, Visualize, Design",
+        "Simplify, Define, Design, Visualize",
+        "Visualize, Define, Design, Simplify"
       ],
       "correcta": 1,
       "explicacion": "Primero defines la idea, luego la simplificas, eliges cómo visualizarla y al final aplicas el diseño. Diapositiva: Slideology."
@@ -188,13 +188,13 @@
       "bloque": 3,
       "pregunta": "Ya definiste tu mensaje, lo simplificaste y elegiste la gráfica. ¿Qué haces en el paso Design?",
       "opciones": [
-        "Cambias el mensaje para que se vea más interesante",
-        "Usas los mismos colores, fuentes e íconos en toda la presentación, das a título, subtítulo y cuerpo su propio tamaño y revisas cada detalle",
-        "Agregas animaciones a todos los elementos",
-        "Llenas los espacios vacíos con imágenes decorativas"
+        "Agregar elementos visuales para hacer más atractiva cada diapositiva.",
+        "Unificar los criterios visuales, establecer jerarquías tipográficas y cuidar la alineación y distribución de los elementos.",
+        "Reducir la cantidad de texto, aunque sea necesario eliminar algunos hallazgos.",
+        "Cambiar las gráficas por imágenes que representen mejor el tema."
       ],
       "correcta": 1,
-      "explicacion": "Design: «Consistency is the message too». One Story, One Voice (mismo estilo de inicio a fin), Guide the Eye (jerarquía clara entre título, subtítulo y cuerpo) y Details Are Not Optional (una caja desalineada genera dudas sobre tu análisis). Diapositiva: 4. Design."
+      "explicacion": "Design: «Consistency is the message too». Unificas el estilo de inicio a fin (One Story, One Voice), das una jerarquía clara entre título, subtítulo y cuerpo (Guide the Eye) y cuidas la alineación y distribución (Details Are Not Optional). Diapositiva: 4. Design."
     },
     {
       "id": "P15",
@@ -204,7 +204,7 @@
         "Agrupar (Group)",
         "Distribuir horizontalmente (Distribute horizontally)",
         "Rotar (Rotate)",
-        "Ordenar → Traer al frente (Order)"
+        "Ordenar, Traer al frente (Order)"
       ],
       "correcta": 1,
       "explicacion": "Distribute reparte el espacio de forma pareja entre los objetos seleccionados. Diapositiva: Object Manipulation (Alignment + Distribution + Grouping)."
@@ -216,8 +216,8 @@
       "opciones": [
         "Las distribuyes verticalmente",
         "Las agrupas (Group)",
-        "Las mandas al fondo (Send to back)",
-        "Las copias en otra diapositiva"
+        "Los seleccionas todos para moverlos con el cursor.",
+        "Mueves elemento por elemento"
       ],
       "correcta": 1,
       "explicacion": "Group une varios objetos para moverlos y escalarlos como uno solo. Diapositiva: Object Manipulation (Alignment + Distribution + Grouping)."
@@ -227,7 +227,7 @@
       "bloque": 4,
       "pregunta": "Tienes tres cuadros de texto apilados y quieres que todos empiecen exactamente en el mismo borde izquierdo. ¿Qué usas en Google Slides?",
       "opciones": [
-        "Alinear → Izquierda (Align left)",
+        "Alinear, Izquierda (Align left)",
         "Distribuir horizontalmente",
         "Rotar 90°",
         "Ordenar → Traer al frente"
@@ -256,7 +256,7 @@
         "Comparison & Key Metrics",
         "Process & Workflow",
         "Grouped Information",
-        "Un mapa geográfico"
+        "Un mapa mental"
       ],
       "correcta": 1,
       "explicacion": "Un recorrido entre equipos es una secuencia de pasos, así que va con Process & Workflow. Diapositiva: Choose the Right Visual Framework."
@@ -266,13 +266,13 @@
       "bloque": 5,
       "pregunta": "Quieres mostrar cómo evolucionaron las ventas de 2020 a 2025. Según el paso Visualize, ¿qué visual es el adecuado?",
       "opciones": [
-        "Un ícono o ilustración",
-        "Un diagrama de flujo",
-        "Una gráfica de barras o líneas",
-        "Un párrafo con los números"
+        "La imagen del gráfico de la fuente que encontraste",
+        "Una gráfica de barras sin etiquetas",
+        "Una gráfica de barras o líneas con etiquetas",
+        "Íconos con los números oficiales y flechas para representar la evolución a lo largo del tiempo"
       ],
       "correcta": 2,
-      "explicacion": "Los datos de tendencia o comparación necesitan una gráfica; los procesos, un diagrama; los conceptos, un ícono. Diapositiva: 3. Visualize."
+      "explicacion": "Las tendencias en el tiempo se muestran con una gráfica de barras o líneas, y las etiquetas permiten leer cada dato sin adivinar. Diapositiva: 3. Visualize."
     },
     {
       "id": "P21",
@@ -292,9 +292,9 @@
       "bloque": 5,
       "pregunta": "Tienes que mostrar las actividades de un proyecto con sus fechas de inicio, fin y responsables. ¿Qué visual es el adecuado?",
       "opciones": [
-        "Una gráfica de pastel",
+        "Un mapa conceptual",
         "Un timeline o diagrama de Gantt",
-        "Una nube de palabras",
+        "Tarjetas con las actividades y flechas de continuidad",
         "Un ícono por actividad"
       ],
       "correcta": 1,
@@ -303,41 +303,41 @@
     {
       "id": "P23",
       "bloque": 6,
-      "pregunta": "Una diapositiva tiene un mensaje claro, pero su gráfica usa colores inconsistentes y el dato principal no tiene fuente. ¿Qué debes corregir antes de compartirla?",
+      "pregunta": "Has terminado tu presentación y estás a punto de compartirla. ¿Qué aspectos deberías revisar en una última revisión de calidad?",
       "opciones": [
-        "Solo reescribir el título",
-        "Agregar más datos para reforzar el mensaje",
-        "Aumentar el tamaño de la letra",
-        "Aplicar los colores de NPNA y agregar la fuente y fecha del dato"
+        "Que todas las diapositivas tengan la misma cantidad de texto y elementos visuales.",
+        "Que los títulos sean llamativos y que las gráficas tengan suficientes colores para distinguir los datos.",
+        "Que exista consistencia visual, que los datos incluyan sus fuentes y fechas, y que no haya errores de formato o alineación.",
+        "Que todas las diapositivas incluyan imágenes y que haya conclusiones."
       ],
-      "correcta": 3,
-      "explicacion": "Son errores de diseño y de precisión: aplica los estilos de NPNA y confirma la fuente y la fecha de cada dato. Diapositiva: Common Mistakes."
+      "correcta": 2,
+      "explicacion": "La última revisión cubre la consistencia visual (el mismo estilo en todo), la precisión (fuentes y fechas en los datos) y los detalles de formato y alineación. Diapositiva: Common Mistakes."
     },
     {
       "id": "P24",
       "bloque": 6,
-      "pregunta": "Antes de enviar tu presentación, notas que los porcentajes de una gráfica de pastel suman 108%. Según Common Mistakes, ¿cómo lo corriges?",
+      "pregunta": "Durante la revisión final de una presentación, detectas que una gráfica de pastel muestra porcentajes que suman 108%. El resto de la diapositiva parece correcto. ¿Cuál sería la mejor decisión antes de compartirla?",
       "opciones": [
-        "Es un error de Accuracy: verificas los cálculos, revisas el texto y confirmas fuentes y fechas",
-        "Es un error de Design: cambias los colores de la gráfica",
-        "No importa, mientras el título sea claro",
-        "Quitas los porcentajes para que nadie lo note"
+        "Ajustar los porcentajes visualmente para que la gráfica se aproxime al 100%.",
+        "Eliminar las etiquetas de porcentaje y conservar la gráfica original.",
+        "Volver a los datos originales, verificar los cálculos y confirmar que las categorías sean consistentes y no se superpongan.",
+        "Mantener la gráfica, ya que las diferencias pueden deberse al redondeo."
       ],
-      "correcta": 0,
-      "explicacion": "Los números que no cuadran son un error de Accuracy («¿resistirá un análisis a detalle?»): verifica los cálculos, revisa la ortografía y confirma fuentes y fechas. Diapositiva: Common Mistakes."
+      "correcta": 2,
+      "explicacion": "Si los números no cuadran, es un error de Accuracy: regresa a los datos originales y verifica los cálculos. Ajustar o esconder los porcentajes solo oculta el error. Diapositiva: Common Mistakes."
     },
     {
       "id": "P25",
       "bloque": 6,
-      "pregunta": "En el ejemplo Chart Makeover de importaciones, ¿cuál de estos cambios mejoró la gráfica?",
+      "pregunta": "Al revisar una presentación completa, ¿qué elemento debe mantener una ubicación consistente de una diapositiva a otra?",
       "opciones": [
-        "Mostrar las 15 categorías por separado para no perder información",
-        "Usar máximo 10 categorías (el resto agrupado en «Others» con nota al pie), los mismos decimales y que todo sume 100%",
-        "Quitar la leyenda para que la gráfica se vea más limpia",
-        "Darle un color distinto a cada país sin importar su relevancia"
+        "El color de fondo de todas las diapositivas.",
+        "La presencia de imágenes en cada diapositiva.",
+        "El uso de un pie de página en todas las diapositivas.",
+        "La posición del título y el one-liner dentro de cada diapositiva."
       ],
-      "correcta": 1,
-      "explicacion": "Los 8 cambios del makeover: leyenda clara, suma 100%, colores con propósito, mismos decimales, máximo 10 categorías, total al centro, nota al pie e insights reales. Diapositiva: Example: Chart Makeover - Trade Imports."
+      "correcta": 3,
+      "explicacion": "Mantener el título y el one-liner en la misma posición en todas las diapositivas da consistencia y ayuda a la audiencia a saber dónde leer primero. Diapositiva: 4. Design."
     }
   ]
 }
