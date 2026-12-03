@@ -319,7 +319,7 @@ a {{ color: {P['marino']} !important; text-decoration: underline; }}
 .npna-kpi .v {{ font-size:30px; font-weight:700; line-height:1; }}
 .npna-kpi .k {{ font-size:13px; color:{P['gris_texto']}; margin-top:4px; }}
 
-.npna-revision {{ border-left:4px solid {P['verde']}; background:{P['fondo_tarjeta']}; padding:12px 16px;
+.npna-revision {{ border-left:4px solid {P['verde']}; background:#F6F8F9; padding:12px 16px;
     border-radius:0 {RADIO['caja']} {RADIO['caja']} 0; margin:10px 0; font-size:15px; }}
 .npna-revision.mal {{ border-left-color:{P['rojo']}; }}
 .npna-revision .estado {{ font-size:12px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; }}
