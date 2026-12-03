@@ -4,7 +4,7 @@
 
 [theme]
 base = "light"
-primaryColor = "#1B2750"              # botones, radio seleccionado, foco
+primaryColor = "#14214A"              # botones, radio seleccionado, foco
 backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#EFF1F5"  # fondo de tarjetas grises y barra lateral
 textColor = "#14214A"                 # azul marino de todo el texto

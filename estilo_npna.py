@@ -36,7 +36,7 @@ import streamlit as st
 PALETA = {
     # Base (texto y fondos oscuros)
     "marino":        "#14214A",  # color de TODO el texto, títulos e íconos
-    "marino_barra":  "#1B2750",  # pie de página, encabezados de tabla, bandas
+    "marino_barra":  "#14214A",  # pie de página, encabezados de tabla, bandas (mismo azul que el texto)
     "marino_medio":  "#1B3967",  # variante para bordes / hover
     "gris_texto":    "#595959",  # texto secundario, notas, fuentes de datos
     "gris_suave":    "#9E9E9E",  # bordes finos, texto deshabilitado
@@ -193,7 +193,7 @@ h1 {{ font-size: {TAMANOS['titulo']}px !important; }}
 h2 {{ font-size: {TAMANOS['seccion'] + 4}px !important; }}
 h3 {{ font-size: {TAMANOS['seccion']}px !important; }}
 p, li {{ font-size: {TAMANOS['cuerpo']}px; line-height: 1.55; }}
-a {{ color: {P['turquesa']} !important; }}
+a {{ color: {P['marino']} !important; text-decoration: underline; }}
 
 /* Botones: píldora azul marino (como npna.com) */
 .stButton > button, .stFormSubmitButton > button, .stDownloadButton > button {{
@@ -325,6 +325,17 @@ a {{ color: {P['turquesa']} !important; }}
 .npna-revision .estado {{ font-size:12px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; }}
 .npna-revision .ok {{ color:{P['verde']}; }} .npna-revision .no {{ color:{P['rojo']}; }}
 .npna-revision .exp {{ color:{P['gris_texto']}; margin-top:4px; }}
+
+.npna-tabla-wrap {{ overflow-x:auto; margin: 8px 0 16px; border:1px solid {P['gris_linea']};
+    border-radius:{RADIO['caja']}; }}
+.npna-tabla {{ width:100%; border-collapse:collapse; font-size:14px; color:{P['marino']}; }}
+.npna-tabla th {{ background:{P['marino_barra']}; color:{P['blanco']} !important; text-align:left;
+    font-weight:700; padding:10px 12px; white-space:nowrap; }}
+.npna-tabla td {{ padding:9px 12px; border-top:1px solid {P['gris_linea']}; vertical-align:top;
+    line-height:1.4; color:{P['marino']}; }}
+.npna-tabla tr:nth-child(even) td {{ background:{P['fondo_tarjeta']}; }}
+.npna-tabla td.ok {{ color:{P['verde']}; font-weight:700; white-space:nowrap; }}
+.npna-tabla td.no {{ color:{P['rojo']}; font-weight:700; white-space:nowrap; }}
 
 .npna-pie {{ position:relative; display:flex; align-items:center; justify-content:space-between;
     background:{P['marino_barra']}; color:{P['blanco']}; font-size:{TAMANOS['pie']}px; padding:8px 16px;
@@ -474,6 +485,26 @@ def kpis(datos: list[tuple[str, str]], color_valor: str = PALETA["marino"]) -> N
         for v, k in datos
     )
     _html(f'<div class="npna-kpi">{celdas}</div>')
+
+
+def tabla(df) -> None:
+    """Tabla HTML con el estilo NPNA (Questrial, encabezado azul marino, filas alternadas).
+    Si hay una columna "Resultado", la pinta en verde (✓) o rojo (✗)."""
+    from html import escape
+    cols = list(df.columns)
+    enc = "".join(f"<th>{escape(str(c))}</th>" for c in cols)
+    filas = []
+    for _, fila in df.iterrows():
+        celdas = []
+        for c in cols:
+            v = str(fila[c])
+            clase = ""
+            if c == "Resultado":
+                clase = ' class="ok"' if v.startswith("✓") else ' class="no"'
+            celdas.append(f"<td{clase}>{escape(v)}</td>")
+        filas.append("<tr>" + "".join(celdas) + "</tr>")
+    _html(f'<div class="npna-tabla-wrap"><table class="npna-tabla"><thead><tr>{enc}</tr></thead>'
+          f'<tbody>{"".join(filas)}</tbody></table></div>')
 
 
 def revision(numero_pregunta: int, pregunta: str, respuesta_usuario: str,

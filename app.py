@@ -28,7 +28,7 @@ npna.aplicar_estilo()
 # Ajuste: el texto del botón del formulario se quedaba azul sobre azul
 st.markdown(
     "<style>[data-testid='stFormSubmitButton'] button p{color:#FFFFFF !important;}"
-    "[data-testid='stFormSubmitButton'] button:hover p{color:#1B2750 !important;}</style>",
+    "[data-testid='stFormSubmitButton'] button:hover p{color:#14214A !important;}</style>",
     unsafe_allow_html=True,
 )
 
@@ -353,17 +353,7 @@ else:
 
     # Matriz de resultados
     npna.titulo_seccion("Tus respuestas", "Una fila por pregunta")
-    st.dataframe(
-        df, hide_index=True, width="stretch",
-        column_config={
-            "#": st.column_config.NumberColumn(width=40),
-            "Bloque": st.column_config.TextColumn(width=100),
-            "Pregunta": st.column_config.TextColumn(width=260),
-            "Tu respuesta": st.column_config.TextColumn(width=150),
-            "Respuesta correcta": st.column_config.TextColumn(width=150),
-            "Resultado": st.column_config.TextColumn(width=110),
-        },
-    )
+    npna.tabla(df)
 
     with st.expander("Revisa la explicación de cada pregunta"):
         for k, p in enumerate(PREGUNTAS):
