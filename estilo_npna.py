@@ -329,7 +329,7 @@ a {{ color: {P['turquesa']} !important; }}
 .npna-pie {{ position:relative; display:flex; align-items:center; justify-content:space-between;
     background:{P['marino_barra']}; color:{P['blanco']}; font-size:{TAMANOS['pie']}px; padding:8px 16px;
     margin-top:48px; border-radius:4px; overflow:hidden; }}
-.npna-pie::after {{ content:""; position:absolute; right:0; top:0; bottom:0; width:38%;
+.npna-pie::after {{ content:""; position:absolute; right:-2px; top:-2px; bottom:-2px; width:calc(38% + 2px);
     background:{GRADIENTES['pie']}; clip-path: polygon(6% 0, 100% 0, 100% 100%, 0 100%); }}
 .npna-pie span, .npna-pie svg {{ position:relative; z-index:1; }}
 """
