@@ -228,13 +228,23 @@ a {{ color: {P['turquesa']} !important; }}
 }}
 .stButton > button[kind="secondary"]:hover {{ background: {P['fondo_tarjeta']}; }}
 
-/* Campos de texto */
-.stTextInput input, .stTextArea textarea, .stSelectbox [data-baseweb="select"] > div {{
+/* Campos de texto: un solo contorno (en el contenedor, no en el campo de adentro) */
+.stTextInput [data-baseweb="input"], .stTextArea [data-baseweb="textarea"],
+[data-testid="stTextInputRootElement"], [data-testid="stTextAreaRootElement"],
+.stSelectbox [data-baseweb="select"] > div {{
     border-radius: {RADIO['caja']} !important; border: 1px solid {P['gris_linea']} !important;
-    background: {P['blanco']} !important; color: {P['marino']} !important;
+    background: {P['blanco']} !important; box-shadow: none !important;
 }}
-.stTextInput input:focus, .stTextArea textarea:focus {{ border-color: {P['naranja']} !important;
-    box-shadow: 0 0 0 1px {P['naranja']} !important; }}
+.stTextInput [data-baseweb="input"] > div, .stTextArea [data-baseweb="textarea"] > div,
+[data-testid="stTextInputRootElement"] > div, [data-testid="stTextAreaRootElement"] > div,
+.stTextInput input, .stTextArea textarea {{
+    border: none !important; box-shadow: none !important; background: transparent !important;
+    color: {P['marino']} !important;
+}}
+.stTextInput [data-baseweb="input"]:focus-within, .stTextArea [data-baseweb="textarea"]:focus-within,
+[data-testid="stTextInputRootElement"]:focus-within, [data-testid="stTextAreaRootElement"]:focus-within {{
+    border-color: {P['naranja']} !important; box-shadow: 0 0 0 1px {P['naranja']} !important;
+}}
 
 /* Opciones de respuesta (st.radio) */
 [data-testid="stRadio"] label {{ padding: 6px 10px; border-radius: {RADIO['caja']}; }}
