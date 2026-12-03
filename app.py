@@ -42,6 +42,12 @@ N = min(DATOS.get("preguntas_por_intento", 10), len(BANCO))   # preguntas por in
 ZONA = ZoneInfo("America/Mexico_City")
 CORREO_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
+# Ejercicio final (slide en Google Slides) y su resultado de referencia
+EJERCICIO_RESULTADO_URL = ("https://docs.google.com/presentation/d/"
+                           "13PuzfGNslpsYCvYKeOQxGoMbtP3HH4qF5IdtslZmtJ0/edit?usp=sharing")
+EJERCICIO_RESULTADO_IMG = Path(__file__).parent / "assets" / "ejercicio_resultado.png"
+SLIDES_RE = re.compile(r"^https://docs\.google\.com/presentation/d/[\w-]+", re.IGNORECASE)
+
 
 def correo_valido(c: str) -> bool:
     """Formato correcto y, si hay dominio_permitido, que termine en @ese dominio."""
@@ -99,6 +105,7 @@ if "etapa" not in st.session_state or "preguntas" not in st.session_state:
     st.session_state.nombre = ""
     st.session_state.correo = ""
     st.session_state.feedback = None              # None = pendiente, "ok" o texto de error
+    st.session_state.ejercicio = None             # None = pendiente, "ok" o texto de error
 
 ss = st.session_state
 PREGUNTAS = ss.preguntas                          # preguntas del intento actual
@@ -199,6 +206,32 @@ def guardar_feedback(estrellas: int, comentario: str, res: dict) -> str:
                             value_input_option="USER_ENTERED")
         hoja.append_row([datetime.now(ZONA).strftime("%Y-%m-%d %H:%M"), ss.nombre.strip(), ss.correo.strip(),
                          f"{res['pct']}%", estrellas, comentario.strip()], value_input_option="USER_ENTERED")
+        return "ok"
+    except Exception as e:
+        return f"{type(e).__name__}: {e}"
+
+
+def guardar_ejercicio(liga: str, res: dict) -> str:
+    """Agrega la liga del ejercicio a la pestaña Ejercicios (la crea si no existe).
+    La columna "Correo a Kate" la llena el Apps Script del Sheet al enviar el aviso."""
+    cfg = secreto("google_sheets")
+    cuenta = secreto("gcp_service_account")
+    if not cfg or not cuenta:
+        return "sin_config"
+    try:
+        import gspread
+        libro = gspread.service_account_from_dict(dict(cuenta)).open_by_url(cfg["url"])
+        nombre_pestana = cfg.get("pestana_ejercicios", "Ejercicios")
+        try:
+            hoja = libro.worksheet(nombre_pestana)
+        except gspread.WorksheetNotFound:
+            hoja = libro.add_worksheet(title=nombre_pestana, rows=1000, cols=8)
+        if not hoja.row_values(1):
+            hoja.append_row(["Fecha", "Usuario", "Correo", "Calificación del quiz", "Liga del ejercicio",
+                             "Correo a Kate", "Calificación del ejercicio", "Comentarios"],
+                            value_input_option="USER_ENTERED")
+        hoja.append_row([datetime.now(ZONA).strftime("%Y-%m-%d %H:%M"), ss.nombre.strip(), ss.correo.strip(),
+                         f"{res['pct']}%", liga.strip()], value_input_option="USER_ENTERED")
         return "ok"
     except Exception as e:
         return f"{type(e).__name__}: {e}"
@@ -340,6 +373,34 @@ else:
                 texto_opcion(k, ss.respuestas[k]), texto_opcion(k, p["correcta"]),
                 p["explicacion"], acerto=ss.respuestas[k] == p["correcta"],
             )
+
+    # Ejercicio final: entregar la liga y después ver el resultado de referencia
+    if secreto("google_sheets") and secreto("gcp_service_account"):
+        npna.titulo_seccion("Ejercicio final", "Entrega tu slide del ejercicio en Google Slides")
+        if ss.ejercicio == "ok":
+            npna.caja("recomendacion", "Recibimos tu ejercicio. Kate lo revisará y te compartirá su "
+                      "retroalimentación.", etiqueta="Entregado")
+            npna.titulo_seccion("Resultado del ejercicio", "Compara tu slide con el resultado de referencia")
+            if EJERCICIO_RESULTADO_IMG.exists():
+                st.image(str(EJERCICIO_RESULTADO_IMG), width="stretch")
+            st.link_button("Ver el resultado en Google Slides", EJERCICIO_RESULTADO_URL)
+        else:
+            npna.caja("importante", "Antes de pegar tu liga, en Google Slides da clic en <b>Compartir</b> y "
+                      "permite que cualquier persona de NPNA con el enlace pueda verla.", etiqueta="Antes de enviar")
+            liga = st.text_input("Liga de tu ejercicio en Google Slides", key="liga_ejercicio",
+                                 placeholder="https://docs.google.com/presentation/d/...")
+            liga_ok = bool(SLIDES_RE.match(liga.strip()))
+            if liga.strip() and not liga_ok:
+                st.caption(":red[La liga debe ser de Google Slides (empieza con "
+                           "https://docs.google.com/presentation/d/).]")
+            if st.button("Enviar ejercicio", type="primary", disabled=not liga_ok):
+                with st.spinner("Enviando..."):
+                    ss.ejercicio = guardar_ejercicio(liga, res)
+                if ss.ejercicio == "ok":
+                    st.rerun()
+            if ss.ejercicio not in (None, "ok"):
+                npna.caja("importante", f"No se pudo enviar tu ejercicio. Detalle: {ss.ejercicio}",
+                          etiqueta="Error")
 
     # Califica el onboarding (solo si el Google Sheet está configurado)
     if secreto("google_sheets") and secreto("gcp_service_account"):
