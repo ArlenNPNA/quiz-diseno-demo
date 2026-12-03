@@ -245,9 +245,8 @@ if ss.etapa == "inicio":
     npna.caja("importante", DATOS["aviso"], etiqueta="¡Importante!")
     npna.caja(
         "recomendacion",
-        f"{N} preguntas de opción múltiple elegidas al azar de un banco de {len(BANCO)}, así que cada "
-        f"intento es distinto. Después de cada respuesta verás si acertaste y por qué. "
-        f"Para aprobar necesitas {MINIMA}% o más.",
+        f"{N} preguntas de opción múltiple elegidas al azar. Después de cada respuesta verás si "
+        f"acertaste y por qué. Para aprobar necesitas {MINIMA}% o más.",
         etiqueta="Cómo funciona",
     )
     # Los campos usan su propia clave; al comenzar se copian a ss.nombre y ss.correo
