@@ -228,7 +228,7 @@ def guardar_ejercicio(liga: str, res: dict) -> str:
             hoja = libro.add_worksheet(title=nombre_pestana, rows=1000, cols=8)
         if not hoja.row_values(1):
             hoja.append_row(["Fecha", "Usuario", "Correo", "Calificación del quiz", "Liga del ejercicio",
-                             "Correo a Kate", "Calificación del ejercicio", "Comentarios"],
+                             "Correo a Kate"],
                             value_input_option="USER_ENTERED")
         hoja.append_row([datetime.now(ZONA).strftime("%Y-%m-%d %H:%M"), ss.nombre.strip(), ss.correo.strip(),
                          f"{res['pct']}%", liga.strip()], value_input_option="USER_ENTERED")
@@ -378,8 +378,8 @@ else:
     if secreto("google_sheets") and secreto("gcp_service_account"):
         npna.titulo_seccion("Ejercicio final", "Entrega tu slide del ejercicio en Google Slides")
         if ss.ejercicio == "ok":
-            npna.caja("recomendacion", "Recibimos tu ejercicio. Kate lo revisará y te compartirá su "
-                      "retroalimentación.", etiqueta="Entregado")
+            npna.caja("recomendacion", "Recibimos tu ejercicio. Kate lo revisará y te dejará sus "
+                      "comentarios directo en tu slide.", etiqueta="Entregado")
             npna.titulo_seccion("Resultado del ejercicio", "Compara tu slide con el resultado de referencia")
             if EJERCICIO_RESULTADO_IMG.exists():
                 st.image(str(EJERCICIO_RESULTADO_IMG), width="stretch")
