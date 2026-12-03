@@ -7,8 +7,7 @@
  * Kate deja sus comentarios directo en la slide de cada persona.
  */
 
-// Quiénes reciben el aviso (separados por coma)
-const CORREOS_AVISO = 'kate.ayala@npna.com';
+const CORREO_KATE = 'kate.ayala@npna.com';
 const PESTANA = 'Ejercicios';
 const LIGA_RESULTADO = 'https://docs.google.com/presentation/d/13PuzfGNslpsYCvYKeOQxGoMbtP3HH4qF5IdtslZmtJ0/edit?usp=sharing';
 
@@ -45,7 +44,7 @@ function enviarEjerciciosNuevos() {
       '<p>¡Gracias!</p>';
 
     MailApp.sendEmail({
-      to: CORREOS_AVISO,
+      to: CORREO_KATE,
       subject: 'Design Onboarding · Ejercicio de ' + nombre + ' para revisar',
       htmlBody: html,
       replyTo: correo,
@@ -61,13 +60,3 @@ function activarAvisoAutomatico() {
   ScriptApp.newTrigger('enviarEjerciciosNuevos').timeBased().everyMinutes(5).create();
 }
 
-/** Prueba: envía un correo de ejemplo ahora mismo a CORREOS_AVISO para confirmar que llegan. */
-function probarCorreo() {
-  MailApp.sendEmail({
-    to: CORREOS_AVISO,
-    subject: 'Design Onboarding · Prueba del aviso de ejercicios',
-    htmlBody: '<p>¡Hola! Este es un correo de prueba del aviso de ejercicios del Design Onboarding. ' +
-              'Si lo recibes, el envío funciona correctamente.</p>',
-    replyTo: 'arlen.martinez@npna.com',
-  });
-}
