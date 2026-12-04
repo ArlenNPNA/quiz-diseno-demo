@@ -247,7 +247,7 @@ if ss.etapa == "inicio":
         "recomendacion",
         f"{N} preguntas de opción múltiple elegidas al azar. Después de cada respuesta verás si "
         f"acertaste y por qué. Para aprobar necesitas {MINIMA}% o más.",
-        etiqueta="Cómo funciona",
+        etiqueta="¿Cómo funciona?",
     )
     # Los campos usan su propia clave; al comenzar se copian a ss.nombre y ss.correo
     if "in_nombre" not in ss:
@@ -275,7 +275,6 @@ elif ss.etapa == "quiz":
     p = PREGUNTAS[i]
     npna.encabezado(
         DATOS["titulo"],
-        f"Bloque {p['bloque']}: {BLOQUES[p['bloque'] - 1]}",
         pasos=BLOQUES,
         paso_actual=p["bloque"],
     )

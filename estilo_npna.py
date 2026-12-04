@@ -116,7 +116,7 @@ SOMBRA = "0 2px 8px rgba(20, 33, 74, 0.12)"
 ASSETS = Path(__file__).parent / "assets"
 LOGO_PATH = ASSETS / "npna_logo.png"                 # logo oficial (texto azul marino)
 LOGO_BLANCO_PATH = ASSETS / "npna_logo_blanco.png"   # logo oficial para fondos oscuros
-N_PATH = ASSETS / "npna_n.png"                       # solo la 'N', para el pie de página
+N_PATH = ASSETS / "npna_n_blanco.png"                # solo la 'N' en blanco, para el pie de página
 
 
 def _base64(ruta: str) -> str:
@@ -129,7 +129,7 @@ def logo_npna(alto: int = 40, color_texto: str = PALETA["marino"], solo_n: bool 
 
     - Normal: logo con texto azul marino (fondos claros).
     - color_texto=blanco: versión blanca (fondos oscuros, ej. portada).
-    - solo_n=True: solo la 'N' con sus colores (pie de página).
+    - solo_n=True: solo la 'N' en blanco (pie de página).
     Si falta la imagen, usa la versión dibujada en SVG como respaldo.
     """
     if solo_n:
@@ -537,7 +537,7 @@ def color_calificacion(porcentaje: float) -> str:
     return PALETA["rojo"]
 
 
-def pie_pagina(texto: str = "©2026 NPNA. All rights reserved. Private and Confidential.") -> None:
+def pie_pagina(texto: str = "© NPNA. All rights reserved. Private and Confidential.") -> None:
     """Pie azul marino con el remate amarillo-naranja y la 'N' a la derecha, como en las diapositivas."""
     _html(f'<div class="npna-pie"><span>{texto}</span><span>{logo_npna(16, solo_n=True)}</span></div>')
 
